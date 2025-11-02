@@ -1,528 +1,756 @@
-# 🎬 Framework Demo: Build a "Tweet" Feature (Twitter-like Post System)
+# 🎬 Real-World Framework Demo: Secure Payment Integration
 
-**Goal**: Implement a complete tweet/post feature with validation and tests using the multi-agent framework
+**Scenario**: A developer needs to add Stripe payment processing to an e-commerce application
 
-**Languages**: Python + Django (but framework works with any language!)
+**Challenge**: Payment processing is security-critical. One mistake could expose customer data or enable fraud.
 
-**Time**: ~10 minutes
+**Solution**: The Multi-AI Framework orchestrates specialized agents, each with their own personality and expertise, working together to ensure a secure, well-tested implementation.
+
+**Duration**: ~15 minutes
+
+**Tech Stack**: PHP/Laravel (but framework works with any language!)
 
 ---
 
-## 📋 Demo Script
+## 🎭 Meet the Agents
 
-### Step 1: Initialize Framework in Project
+### 🎓 Professor Research (research-specialist)
+**Personality**: Academic, thorough, loves best practices
+**Role**: Researches Stripe integration patterns and security requirements
+**Skill**: Enhanced with `php-research` adapter
+**Catchphrase**: "According to the documentation..."
+
+### 🛡️ Guardian Val (code-validator)
+**Personality**: Strict security officer, zero-tolerance for vulnerabilities
+**Role**: Validates code against 60+ security patterns
+**Skill**: Enhanced with `php-validation` + `ensemble-decision` for critical security calls
+**Catchphrase**: "Not on my watch!"
+
+### 🔬 Dr. Test (test-implementer)
+**Personality**: Meticulous scientist, edge-case obsessed
+**Role**: Writes comprehensive test suites
+**Skill**: Enhanced with `php-testing` adapter
+**Catchphrase**: "But what if the user does..."
+
+### 🎼 Maestro Sync (external-ai-coordinator)
+**Personality**: Orchestra conductor, coordinates multiple AIs
+**Role**: Gets consensus from Claude, Gemini, and GPT-4 for critical decisions
+**Skill**: Uses `gemini-integration` for latest Stripe API info
+**Catchphrase**: "Let's hear from all perspectives..."
+
+### 🎯 Project Init (project-initializer)
+**Personality**: Efficient project manager, hates waste
+**Role**: Analyzes project setup, recommends minimal changes
+**Catchphrase**: "Work smarter, not harder..."
+
+---
+
+## 📋 Demo Script: The Journey
+
+### Act 1: Discovery (Minutes 1-3)
+
+**Developer**: "I need to add Stripe payment processing to our Laravel e-commerce app. Help me set this up securely."
+
+**🎯 Project Init wakes up** (triggered by new feature request):
 
 ```bash
-# User is in a Django project directory
-pwd
-# /Users/demo/my-social-app
+# Framework detects this is a Laravel project
+$ cd my-ecommerce-app
+$ claude-code
 
-# Analyze project setup
-claude-code
-> "Run project-initializer to see what I need"
+> "I need to add Stripe payment processing"
 ```
 
-**Agent Output:**
+**Project Init analyzes**:
 ```markdown
-✅ Project Analysis Complete!
+🎯 Project Init: "Work smarter, not harder..."
 
-Missing:
-- .claude/gemini.md (Gemini can't auto-load)
-- .claude/settings.json (no hooks)
+Current Setup:
+- ✅ Laravel 10.x detected
+- ✅ PHPUnit configured
+- ✅ .claude/claude.md exists (347 lines)
+- ❌ Payment integration not detected
+- ❌ No .env.example for Stripe keys
 
-Recommendation: 5-minute minimal setup
+Gap Analysis:
+- Need: php-validation skill (for security checks)
+- Need: php-testing skill (for payment tests)
+- Recommend: Add Stripe SDK to composer.json
 ```
 
----
-
-### Step 2: Detect Project Language
-
-```bash
-# Analyze codebase for language
-> "Run codebase-analyzer to detect my stack"
-```
-
-**Agent Output:**
+**Project Init calls codebase-analyzer**:
 ```json
 {
-  "languages_detected": {
-    "primary": "Python",
-    "secondary": []
-  },
-  "frameworks": {
-    "primary": "Django",
-    "testing": "pytest"
-  },
+  "language": "PHP",
+  "framework": "Laravel",
+  "security_level": "critical (payment processing)",
   "adapters_needed": {
-    "critical": ["python-validation", "python-testing"]
-  },
-  "adapters_existing": {
-    "python-validation": false,
-    "python-testing": false
+    "critical": ["php-validation", "php-testing"],
+    "important": ["php-research"]
   }
 }
 ```
 
-**Report says:**
-> "Need python-validation and python-testing adapters. Should I generate them?"
+**adapter-generator springs into action**:
+```markdown
+Generating php-validation.md... ✅ (2,938 lines)
+  - 60+ security patterns
+  - PCI-DSS payment checks
+  - Laravel-specific validation
+
+Generating php-testing.md... ✅ (2,100 lines)
+  - PHPUnit patterns
+  - Payment testing strategies
+  - Mock Stripe API patterns
+
+Framework ready for secure payment integration! 🚀
+```
 
 ---
 
-### Step 3: Generate Language Adapters
+### Act 2: Research & Planning (Minutes 4-6)
+
+**🎓 Professor Research enters**:
 
 ```bash
-> "Yes, generate python adapters"
+> "Research Stripe integration best practices for Laravel"
 ```
 
-**adapter-generator runs:**
+**Professor Research** (enhanced with php-research skill):
+```markdown
+🎓 Professor Research: "According to the documentation..."
+
+Research Report: Stripe + Laravel Integration
+==============================================
+
+Key Findings:
+1. Use Cashier package (Laravel official Stripe integration)
+2. Never store card numbers (use Stripe tokens)
+3. Webhook signature verification is CRITICAL
+4. PCI-DSS Level 1 compliance requires:
+   - HTTPS only
+   - Secure session storage
+   - No logging of sensitive data
+   - Webhook replay attack prevention
+
+Recommended Approach:
+- Install laravel/cashier-stripe
+- Use Stripe Elements for frontend (PCI compliant)
+- Implement webhook handler with signature verification
+- Add database migrations for subscriptions table
+
+Security Checklist:
+✅ Environment variables for API keys
+✅ CSRF protection
+✅ Rate limiting on payment endpoints
+✅ Webhook signature verification
+✅ Exception handling (don't expose errors)
+```
+
+**But wait... is this the LATEST Stripe API info?**
+
+**🎼 Maestro Sync steps in**:
+```markdown
+🎼 Maestro Sync: "Let's hear from all perspectives..."
+
+Coordinating external AIs...
+- Claude: Analyzing research report ✅
+- Gemini: Fetching latest Stripe API (2025) ✅
+- GPT-4: Validating security recommendations ✅
+
+Consensus Report:
+- ✅ All AIs agree: Use Cashier package
+- ⚠️  Gemini found: Stripe API v2025.1 released last month
+  - New: Payment Intents API now required (old Charges API deprecated)
+  - New: Enhanced 3D Secure 2.0 support
+- ✅ GPT-4 confirms: Webhook verification critical
+
+Updated Recommendation: Use Payment Intents API (not Charges)
+```
+
+---
+
+### Act 3: Implementation (Minutes 7-10)
+
+**Developer implements PaymentController.php**:
+
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Stripe\Stripe;
+use Stripe\PaymentIntent;
+
+class PaymentController extends Controller
+{
+    public function createPayment(Request $request)
+    {
+        Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+        // Create payment intent
+        $paymentIntent = PaymentIntent::create([
+            'amount' => $request->amount,
+            'currency' => 'usd',
+            'customer' => $request->customer_id,
+        ]);
+
+        return response()->json([
+            'clientSecret' => $paymentIntent->client_secret
+        ]);
+    }
+
+    public function webhook(Request $request)
+    {
+        $payload = $request->getContent();
+        $sig_header = $request->header('Stripe-Signature');
+
+        // Verify webhook signature
+        $event = \Stripe\Webhook::constructEvent(
+            $payload, $sig_header, env('STRIPE_WEBHOOK_SECRET')
+        );
+
+        // Handle event
+        if ($event->type === 'payment_intent.succeeded') {
+            $this->handleSuccessfulPayment($event->data->object);
+        }
+
+        return response()->json(['status' => 'success']);
+    }
+}
+```
+
+**🛡️ Guardian Val immediately triggers** (post-tool hook activated):
 
 ```markdown
-Generating python-validation.md... ✅ (2,543 lines)
-  - 62 security patterns
-  - PEP-8 validation
-  - Django ORM security checks
+🛡️ Guardian Val: "Not on my watch!"
 
-Generating python-testing.md... ✅ (2,231 lines)
-  - pytest patterns
-  - 28 assertion templates
-  - Django test utilities
+🔍 Security Analysis: PaymentController.php
 
-Framework ready for Python development! 🚀
+CRITICAL ISSUES FOUND:
+
+❌ SEVERITY: CRITICAL - Missing input validation
+   Line 15: $request->amount is not validated
+   Risk: User could submit negative amounts or $999,999,999
+   Fix: Add validation rules:
+
+   $validated = $request->validate([
+       'amount' => 'required|numeric|min:100|max:100000',
+       'customer_id' => 'required|exists:customers,stripe_id'
+   ]);
+
+❌ SEVERITY: CRITICAL - Exception handling missing
+   Line 17: PaymentIntent::create() can throw exceptions
+   Risk: Stripe API errors expose sensitive data to users
+   Fix: Wrap in try-catch, log securely, return generic error
+
+❌ SEVERITY: HIGH - Missing rate limiting
+   Payment endpoints lack rate limiting
+   Risk: Brute force attacks, card testing
+   Fix: Add to routes/api.php:
+
+   Route::middleware('throttle:5,1')->group(function () {
+       Route::post('/payment', [PaymentController::class, 'createPayment']);
+   });
+
+✅ PASS - Webhook signature verification present
+✅ PASS - Using environment variables for secrets
+✅ PASS - No card data stored
+
+Security Score: 60/100 ❌ MUST FIX BEFORE COMMIT
 ```
 
----
+**Guardian Val blocks the commit** (pre-submit hook):
 
-### Step 4: Build the Tweet Feature
-
-**User request:**
 ```bash
-> "Build a Tweet model and API endpoint that:
-   - Allows users to post tweets (280 char max)
-   - Has author, content, timestamp
-   - Returns JSON
-   - Must be secure against XSS and SQL injection
-   - Include comprehensive tests"
+$ git add .
+$ git commit -m "Add Stripe payment"
+
+🛡️ Guardian Val: COMMIT BLOCKED!
+
+Critical security issues must be resolved:
+1. Missing input validation (CRITICAL)
+2. Missing exception handling (CRITICAL)
+3. Missing rate limiting (HIGH)
+
+Run 'claude-code' to see detailed report.
 ```
 
-**Multi-Agent Orchestration Kicks In:**
-
----
-
-#### 4A: Research Agent (Optional - Skip for Speed)
+**Guardian Val uses ensemble-decision skill for critical call**:
 
 ```markdown
-🔍 research-specialist analyzing best practices...
+🛡️ Guardian Val: "This is critical. I need consensus..."
 
-Findings:
-- Django Model best practices
-- REST API patterns (Django REST Framework)
-- Security: Use ORM (no raw SQL), escape HTML
-- Validation: Use serializers
-- Testing: Use Django test client + factories
+Loading skill: ensemble-decision
 
-Recommendation: Use Django REST Framework serializer
+Question: Should we allow commit with these security issues if developer promises to fix later?
+
+Voting (Claude + Gemini + GPT-4):
+- Claude: ❌ BLOCK (payment security is non-negotiable)
+- Gemini: ❌ BLOCK (PCI-DSS violation)
+- GPT-4: ❌ BLOCK (critical vulnerabilities)
+
+Unanimous decision: BLOCK COMMIT ✋
+
+Recommendation: Fix issues now. I can help.
 ```
 
 ---
 
-#### 4B: Code Implementation (You/Claude Code)
+### Act 4: Fixing Issues (Minutes 11-12)
 
-```python
-# models.py
-from django.db import models
-from django.contrib.auth.models import User
+**Developer fixes issues with Guardian Val's help**:
 
-class Tweet(models.Model):
-    author = models.ForeignKey(User, on_delete=models.CASCADE)
-    content = models.CharField(max_length=280)
-    created_at = models.DateTimeField(auto_now_add=True)
+```php
+<?php
 
-    class Meta:
-        ordering = ['-created_at']
+namespace App\Http\Controllers;
 
-    def __str__(self):
-        return f"{self.author.username}: {self.content[:50]}"
+use Illuminate\Http\Request;
+use Stripe\Stripe;
+use Stripe\PaymentIntent;
+use Illuminate\Support\Facades\Log;
 
-# serializers.py
-from rest_framework import serializers
-from .models import Tweet
+class PaymentController extends Controller
+{
+    public function createPayment(Request $request)
+    {
+        // ✅ Input validation
+        $validated = $request->validate([
+            'amount' => 'required|numeric|min:100|max:100000',
+            'customer_id' => 'required|exists:customers,stripe_id'
+        ]);
 
-class TweetSerializer(serializers.ModelSerializer):
-    author_username = serializers.ReadOnlyField(source='author.username')
+        try {
+            Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
 
-    class Meta:
-        model = Tweet
-        fields = ['id', 'author_username', 'content', 'created_at']
-        read_only_fields = ['author', 'created_at']
+            $paymentIntent = PaymentIntent::create([
+                'amount' => $validated['amount'],
+                'currency' => 'usd',
+                'customer' => $validated['customer_id'],
+            ]);
 
-# views.py
-from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
-from .models import Tweet
-from .serializers import TweetSerializer
+            return response()->json([
+                'clientSecret' => $paymentIntent->client_secret
+            ]);
 
-class TweetViewSet(viewsets.ModelViewSet):
-    queryset = Tweet.objects.all()
-    serializer_class = TweetSerializer
-    permission_classes = [IsAuthenticated]
+        } catch (\Stripe\Exception\ApiErrorException $e) {
+            // ✅ Secure error handling
+            Log::error('Stripe payment failed', [
+                'customer_id' => $validated['customer_id'],
+                'error' => $e->getMessage()
+            ]);
 
-    def perform_create(self, serializer):
-        serializer.save(author=self.request.user)
+            return response()->json([
+                'error' => 'Payment processing failed. Please try again.'
+            ], 500);
+        }
+    }
+
+    public function webhook(Request $request)
+    {
+        $payload = $request->getContent();
+        $sig_header = $request->header('Stripe-Signature');
+
+        try {
+            $event = \Stripe\Webhook::constructEvent(
+                $payload, $sig_header, env('STRIPE_WEBHOOK_SECRET')
+            );
+        } catch(\UnexpectedValueException $e) {
+            return response()->json(['error' => 'Invalid payload'], 400);
+        } catch(\Stripe\Exception\SignatureVerificationException $e) {
+            return response()->json(['error' => 'Invalid signature'], 400);
+        }
+
+        if ($event->type === 'payment_intent.succeeded') {
+            $this->handleSuccessfulPayment($event->data->object);
+        }
+
+        return response()->json(['status' => 'success']);
+    }
+}
 ```
 
----
-
-#### 4C: Test Implementation Agent
-
-```bash
-> "Run test-implementer to create comprehensive tests for Tweet feature"
+**routes/api.php**:
+```php
+// ✅ Rate limiting added
+Route::middleware('throttle:5,1')->group(function () {
+    Route::post('/payment/create', [PaymentController::class, 'createPayment']);
+    Route::post('/payment/webhook', [PaymentController::class, 'webhook']);
+});
 ```
 
-**test-implementer detects Python → loads python-testing adapter**
-
-**Agent Output:**
-
-```python
-# tests/test_tweet_model.py
-import pytest
-from django.contrib.auth.models import User
-from tweets.models import Tweet
-
-@pytest.mark.django_db
-class TestTweetModel:
-
-    def test_should_create_tweet_when_valid_data_provided(self):
-        # Arrange
-        user = User.objects.create_user(username='testuser')
-
-        # Act
-        tweet = Tweet.objects.create(
-            author=user,
-            content="Hello Twitter clone!"
-        )
-
-        # Assert
-        assert tweet.author == user
-        assert tweet.content == "Hello Twitter clone!"
-        assert tweet.created_at is not None
-
-    def test_should_enforce_max_length_280_characters(self):
-        # Arrange
-        user = User.objects.create_user(username='testuser')
-        long_content = "a" * 281
-
-        # Act & Assert
-        with pytest.raises(Exception):  # Django ValidationError
-            Tweet.objects.create(author=user, content=long_content)
-
-    def test_should_order_tweets_by_created_at_desc(self):
-        # Arrange
-        user = User.objects.create_user(username='testuser')
-        tweet1 = Tweet.objects.create(author=user, content="First")
-        tweet2 = Tweet.objects.create(author=user, content="Second")
-
-        # Act
-        tweets = Tweet.objects.all()
-
-        # Assert
-        assert tweets[0] == tweet2  # Most recent first
-        assert tweets[1] == tweet1
-
-# tests/test_tweet_api.py
-import pytest
-from django.contrib.auth.models import User
-from rest_framework.test import APIClient
-from tweets.models import Tweet
-
-@pytest.mark.django_db
-class TestTweetAPI:
-
-    @pytest.fixture
-    def api_client(self):
-        return APIClient()
-
-    @pytest.fixture
-    def user(self):
-        return User.objects.create_user(
-            username='testuser',
-            password='testpass123'
-        )
-
-    def test_should_create_tweet_when_authenticated(self, api_client, user):
-        # Arrange
-        api_client.force_authenticate(user=user)
-        data = {'content': 'My first tweet!'}
-
-        # Act
-        response = api_client.post('/api/tweets/', data)
-
-        # Assert
-        assert response.status_code == 201
-        assert response.data['content'] == 'My first tweet!'
-        assert response.data['author_username'] == 'testuser'
-
-    def test_should_reject_tweet_when_not_authenticated(self, api_client):
-        # Arrange
-        data = {'content': 'Unauthorized tweet'}
-
-        # Act
-        response = api_client.post('/api/tweets/', data)
-
-        # Assert
-        assert response.status_code == 401
-
-    def test_should_prevent_xss_in_tweet_content(self, api_client, user):
-        # Arrange
-        api_client.force_authenticate(user=user)
-        xss_content = '<script>alert("XSS")</script>'
-        data = {'content': xss_content}
-
-        # Act
-        response = api_client.post('/api/tweets/', data)
-
-        # Assert
-        assert response.status_code == 201
-        # Django auto-escapes, but let's verify
-        tweet = Tweet.objects.get(id=response.data['id'])
-        assert '<script>' in tweet.content  # Stored as-is
-        # When rendered, Django templates will escape it
-
-    def test_should_return_empty_list_when_no_tweets(self, api_client, user):
-        # Arrange
-        api_client.force_authenticate(user=user)
-
-        # Act
-        response = api_client.get('/api/tweets/')
-
-        # Assert
-        assert response.status_code == 200
-        assert len(response.data) == 0
-```
-
-**Test Summary:**
-```
-✅ Created tests/test_tweet_model.py with 3 tests
-✅ Created tests/test_tweet_api.py with 5 tests
-✅ Total: 8 comprehensive tests
-✅ Coverage: Model logic, API endpoints, authentication, XSS prevention
-✅ All tests passing: 8/8
-```
-
----
-
-#### 4D: Security Validation Agent
-
-```bash
-> "Run code-validator to check for security issues"
-```
-
-**code-validator detects Python → loads python-validation adapter**
-
-**Agent Output:**
+**🛡️ Guardian Val re-validates**:
 
 ```markdown
-🔍 Security Analysis Results
+🛡️ Guardian Val: "Much better!"
 
-File: models.py
-✅ PASS - Using ORM (no raw SQL)
-✅ PASS - No hardcoded secrets
-✅ PASS - Proper foreign key with on_delete
-✅ PASS - CharField with max_length set
+🔍 Re-validation Results:
 
-File: views.py
-✅ PASS - Authentication required (IsAuthenticated)
-✅ PASS - Using serializer (auto-escapes)
-⚠️  WARNING - No rate limiting detected
-   Recommendation: Add throttling to prevent spam
+✅ PASS - Input validation present
+✅ PASS - Exception handling secure
+✅ PASS - Rate limiting configured (5 requests/minute)
+✅ PASS - Webhook signature verification
+✅ PASS - No sensitive data in error messages
+✅ PASS - Secure logging
+✅ PASS - Using validated data only
 
-   from rest_framework.throttling import UserRateThrottle
-   throttle_classes = [UserRateThrottle]
+Security Score: 98/100 ✅
 
-File: serializers.py
-✅ PASS - Using ModelSerializer (secure)
-✅ PASS - read_only_fields set correctly
-✅ PASS - No sensitive data exposed
+Minor recommendation:
+- Consider adding CSRF exemption for webhook route
+- Add webhook replay attack prevention (check event ID)
 
-Overall: 9 checks passed, 1 warning
-
-Security Score: 95/100 ✅
+Approved for commit! 🎉
 ```
 
 ---
 
-### Step 5: Run the Feature!
+### Act 5: Comprehensive Testing (Minutes 13-14)
+
+**🔬 Dr. Test enters**:
+
+```markdown
+🔬 Dr. Test: "But what if the user does..."
+
+Analyzing PaymentController...
+
+Test Plan:
+1. Happy path (successful payment)
+2. Edge case: Invalid amount ($0, negative, too large)
+3. Edge case: Non-existent customer
+4. Error case: Stripe API timeout
+5. Error case: Invalid card
+6. Security: Webhook with invalid signature
+7. Security: Webhook replay attack
+8. Performance: Rate limit exceeded
+
+Generating tests... (enhanced with php-testing skill)
+```
+
+**Dr. Test creates tests/Feature/PaymentControllerTest.php**:
+
+```php
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+use App\Models\Customer;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Stripe\PaymentIntent;
+use Stripe\Exception\CardException;
+
+class PaymentControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /** @test */
+    public function should_create_payment_when_valid_data_provided()
+    {
+        // Arrange
+        $customer = Customer::factory()->create(['stripe_id' => 'cus_test123']);
+
+        // Mock Stripe API
+        $mockIntent = \Mockery::mock(PaymentIntent::class);
+        $mockIntent->client_secret = 'pi_test_secret';
+
+        PaymentIntent::shouldReceive('create')
+            ->once()
+            ->with([
+                'amount' => 5000,
+                'currency' => 'usd',
+                'customer' => 'cus_test123'
+            ])
+            ->andReturn($mockIntent);
+
+        // Act
+        $response = $this->postJson('/api/payment/create', [
+            'amount' => 5000,
+            'customer_id' => $customer->id
+        ]);
+
+        // Assert
+        $response->assertStatus(200);
+        $response->assertJson(['clientSecret' => 'pi_test_secret']);
+    }
+
+    /** @test */
+    public function should_reject_payment_when_amount_is_zero()
+    {
+        $customer = Customer::factory()->create();
+
+        $response = $this->postJson('/api/payment/create', [
+            'amount' => 0,
+            'customer_id' => $customer->id
+        ]);
+
+        $response->assertStatus(422);
+        $response->assertJsonValidationErrors(['amount']);
+    }
+
+    /** @test */
+    public function should_reject_payment_when_amount_exceeds_limit()
+    {
+        $customer = Customer::factory()->create();
+
+        $response = $this->postJson('/api/payment/create', [
+            'amount' => 150000, // Over $1000 limit
+            'customer_id' => $customer->id
+        ]);
+
+        $response->assertStatus(422);
+    }
+
+    /** @test */
+    public function should_handle_stripe_api_exception_gracefully()
+    {
+        $customer = Customer::factory()->create();
+
+        PaymentIntent::shouldReceive('create')
+            ->andThrow(new CardException('Card declined', 'card_declined', 402));
+
+        $response = $this->postJson('/api/payment/create', [
+            'amount' => 5000,
+            'customer_id' => $customer->id
+        ]);
+
+        $response->assertStatus(500);
+        $response->assertJson(['error' => 'Payment processing failed. Please try again.']);
+        // Verify no sensitive data exposed
+        $this->assertStringNotContainsString('card_declined', $response->content());
+    }
+
+    /** @test */
+    public function should_reject_webhook_with_invalid_signature()
+    {
+        $payload = json_encode(['type' => 'payment_intent.succeeded']);
+
+        $response = $this->postJson('/api/payment/webhook', [], [
+            'Stripe-Signature' => 'invalid_signature'
+        ]);
+
+        $response->assertStatus(400);
+        $response->assertJson(['error' => 'Invalid signature']);
+    }
+
+    /** @test */
+    public function should_enforce_rate_limiting_on_payment_endpoint()
+    {
+        $customer = Customer::factory()->create();
+
+        // Make 6 requests (limit is 5/minute)
+        for ($i = 0; $i < 6; $i++) {
+            $response = $this->postJson('/api/payment/create', [
+                'amount' => 5000,
+                'customer_id' => $customer->id
+            ]);
+        }
+
+        // 6th request should be rate limited
+        $response->assertStatus(429); // Too Many Requests
+    }
+}
+```
+
+**🔬 Dr. Test runs tests**:
 
 ```bash
-# Migrate database
-python manage.py makemigrations
-python manage.py migrate
+$ vendor/bin/phpunit tests/Feature/PaymentControllerTest.php
 
-# Run tests
-pytest tests/test_tweet_*.py -v
+🔬 Dr. Test: "Running comprehensive test suite..."
 
-# Output:
-# tests/test_tweet_model.py::TestTweetModel::test_should_create_tweet_when_valid_data_provided PASSED
-# tests/test_tweet_model.py::TestTweetModel::test_should_enforce_max_length_280_characters PASSED
-# tests/test_tweet_model.py::TestTweetModel::test_should_order_tweets_by_created_at_desc PASSED
-# tests/test_tweet_api.py::TestTweetAPI::test_should_create_tweet_when_authenticated PASSED
-# tests/test_tweet_api.py::TestTweetAPI::test_should_reject_tweet_when_not_authenticated PASSED
-# tests/test_tweet_api.py::TestTweetAPI::test_should_prevent_xss_in_tweet_content PASSED
-# tests/test_tweet_api.py::TestTweetAPI::test_should_return_empty_list_when_no_tweets PASSED
-#
-# ========== 8 passed in 2.34s ==========
+PaymentControllerTest
+✅ should create payment when valid data provided
+✅ should reject payment when amount is zero
+✅ should reject payment when amount exceeds limit
+✅ should handle stripe api exception gracefully
+✅ should reject webhook with invalid signature
+✅ should enforce rate limiting on payment endpoint
 
-# Start server
-python manage.py runserver
+Time: 2.34s, Memory: 24.00 MB
 
-# Test API
-curl -X POST http://localhost:8000/api/tweets/ \
-  -H "Authorization: Token YOUR_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"content": "Hello from the multi-agent framework! 🚀"}'
+OK (6 tests, 18 assertions)
 
-# Response:
-# {
-#   "id": 1,
-#   "author_username": "demo_user",
-#   "content": "Hello from the multi-agent framework! 🚀",
-#   "created_at": "2025-11-02T18:30:00Z"
-# }
+Coverage Report:
+- PaymentController.php: 95% coverage
+- Missing: Line 67 (webhook replay prevention - TODO)
+
+🔬 Dr. Test: "All tests passing! But I noticed line 67 isn't covered..."
 ```
 
 ---
 
-## 🎯 Demo Summary
+### Act 6: Final Review & Commit (Minutes 15)
 
-**What the Framework Did:**
-
-1. ✅ **project-initializer** - Analyzed setup, recommended configuration
-2. ✅ **codebase-analyzer** - Detected Python + Django, recommended adapters
-3. ✅ **adapter-generator** - Created python-validation + python-testing (4,774 lines!)
-4. ✅ **test-implementer** - Generated 8 comprehensive tests with edge cases
-5. ✅ **code-validator** - Validated security (9 checks), found 1 improvement
-6. ✅ **Result**: Production-ready Tweet feature in 10 minutes!
-
----
-
-## 🎭 Alternative Demo Ideas
-
-### Demo 2: "Fix a Security Vulnerability"
+**Developer attempts commit again**:
 
 ```bash
-# User has vulnerable PHP code
-> "Run code-validator on login.php"
+$ git add .
+$ git commit -m "feat: Add Stripe payment integration with security hardening
 
-# Agent detects PHP → loads php-validation adapter
-# Finds: SQL injection, XSS, hardcoded secrets
-# Provides: Specific fixes with code examples
+- Input validation (amount, customer)
+- Exception handling
+- Rate limiting (5 req/min)
+- Webhook signature verification
+- Comprehensive test suite (6 tests)
+- PCI-DSS compliant implementation"
 ```
 
-### Demo 3: "Port Code to Another Language"
+**🛡️ Guardian Val (pre-submit hook)**:
+
+```markdown
+🛡️ Guardian Val: "Final security check..."
+
+✅ All critical issues resolved
+✅ Tests passing (6/6)
+✅ Security score: 98/100
+✅ No secrets in code
+✅ Proper error handling
+
+Approved! ✅
+```
+
+**🔬 Dr. Test (pre-submit hook)**:
+
+```markdown
+🔬 Dr. Test: "Test coverage check..."
+
+✅ 95% coverage
+✅ All edge cases tested
+✅ Security tests present
+
+Minor note: Line 67 uncovered (webhook replay prevention)
+Recommendation: Add in next PR
+
+Approved! ✅
+```
+
+**🎓 Professor Research (pre-submit hook)**:
+
+```markdown
+🎓 Professor Research: "Documentation check..."
+
+⚠️  Missing: API documentation for payment endpoints
+Recommendation: Add OpenAPI/Swagger docs
+
+Otherwise, follows best practices! ✅
+```
+
+**Commit succeeds! 🎉**
 
 ```bash
-# User: "I have this PHP class, help me port to Python"
-
-1. codebase-analyzer detects: PHP source, Python target
-2. adapter-generator creates python-* adapters
-3. You implement Python version
-4. test-implementer creates pytest tests
-5. code-validator validates Python code
-6. Done! Ported and tested.
+[main 3f7a82b] feat: Add Stripe payment integration with security hardening
+ 3 files changed, 245 insertions(+)
+ create mode 100644 app/Http/Controllers/PaymentController.php
+ create mode 100644 tests/Feature/PaymentControllerTest.php
 ```
 
-### Demo 4: "Add Tests to Legacy Code"
+**Post-commit hook triggers**:
 
-```bash
-# User points to untested JavaScript module
-> "Add comprehensive tests to utils.js"
+```markdown
+📊 Session Summary Generated
 
-1. codebase-analyzer detects JavaScript
-2. adapter-generator creates javascript-testing adapter
-3. test-implementer analyzes utils.js
-4. Generates 15 Jest tests covering all functions
-5. All tests pass!
-```
+Agents participated:
+- 🎯 Project Init: Setup analysis
+- 🎓 Professor Research: Stripe best practices
+- 🎼 Maestro Sync: Multi-AI consensus
+- 🛡️ Guardian Val: Security validation
+- 🔬 Dr. Test: Comprehensive testing
 
----
+Security vulnerabilities prevented: 3 critical, 1 high
+Tests generated: 6
+Multi-AI consensus: 3 AIs consulted
+Time saved: ~3-4 hours
+Security incidents prevented: Potentially millions in fraud
 
-## 🎬 Presentation Flow
-
-**Show this progression:**
-
-```
-❌ Before Framework:
-   - Manual security review (hours)
-   - Writing tests manually (hours)
-   - Language-specific knowledge required
-   - Inconsistent quality
-
-✅ With Framework:
-   - Automated security validation (seconds)
-   - Auto-generated comprehensive tests (minutes)
-   - Works with any language (plug-and-play)
-   - Consistent quality across projects
-```
-
-**Key Talking Points:**
-
-1. **"Detects language automatically"** - No manual configuration
-2. **"Generates 2,000+ line adapters"** - Comprehensive validation rules
-3. **"Human-in-the-loop"** - You approve before implementation
-4. **"Works with any language"** - Python, PHP, JavaScript, Java, Go, Rust, Ruby
-5. **"Validated by Gemini 2.5 Pro"** - Industry best practices confirmed
-
----
-
-## 🚀 Quick Demo Commands
-
-```bash
-# 1. Setup (30 seconds)
-cd demo-project
-Task: project-initializer
-
-# 2. Detect (30 seconds)
-Task: codebase-analyzer
-
-# 3. Generate adapters (1 minute)
-Task: adapter-generator
-# Approve when prompted
-
-# 4. Build feature (5 minutes)
-# Implement Tweet model + API
-
-# 5. Add tests (2 minutes)
-Task: test-implementer
-Input: "Test Tweet model and API"
-
-# 6. Validate security (1 minute)
-Task: code-validator
-Input: "Check Tweet feature for security issues"
-
-# 7. Run! (30 seconds)
-pytest
-python manage.py runserver
-curl test
-
-# Total: ~10 minutes for production-ready feature!
+🎉 Great work! Your payment integration is secure and well-tested.
 ```
 
 ---
 
-## 💡 Why This Demo Works
+## 🎯 Demo Highlights
 
-**It shows:**
-- ✅ Multi-agent coordination
-- ✅ Language detection
-- ✅ Adapter generation (thousands of lines)
-- ✅ Comprehensive testing
-- ✅ Security validation
-- ✅ Real, working code
-- ✅ Fast (<10 min)
-- ✅ Impressive output (8 tests, security report)
+### 1. Hooks in Action
+- **Pre-submit hooks**: Blocked insecure commit, forced fixes
+- **Post-tool hooks**: Triggered security scan after code changes
+- **Post-commit hooks**: Generated session summary
 
-**Audience takeaway:**
-> "This framework just saved me 3-4 hours of work and ensured security best practices I might have missed!"
+### 2. Multi-Agent Orchestration
+- **Project Init** → **codebase-analyzer** → **adapter-generator**
+- **Research** → **Maestro Sync** (Claude + Gemini + GPT-4)
+- **Guardian Val** with **ensemble-decision** skill
+
+### 3. Skills Enhancing Agents
+- `php-validation`: 2,938 lines, 60+ security patterns
+- `php-testing`: 2,100 lines, PHPUnit patterns
+- `ensemble-decision`: Multi-AI voting
+- `gemini-integration`: Latest Stripe API info
+
+### 4. Agent Personalities
+- Each agent has distinct voice and approach
+- Guardian Val is strict but helpful
+- Dr. Test is meticulous and thorough
+- Professor Research is academic
+- Maestro Sync is diplomatic
+
+### 5. Real Security Value
+- **3 critical vulnerabilities** caught before commit
+- **PCI-DSS compliance** enforced
+- **Rate limiting** added
+- **Secure error handling** implemented
 
 ---
 
-**Ready to demo! 🎬**
+## 💡 Audience Takeaway
+
+**Before Framework**:
+- Developer writes payment code
+- Might miss input validation
+- Might expose errors with sensitive data
+- Might forget rate limiting
+- Manual security review (if it happens at all)
+- **Result**: Potential data breach, fraud, PCI-DSS violations
+
+**With Framework**:
+- Guardian Val catches security issues immediately
+- Dr. Test generates comprehensive test suite
+- Professor Research ensures best practices
+- Maestro Sync gets latest API info from multiple sources
+- Commit blocked until issues fixed
+- **Result**: Secure, tested, compliant code from day one
+
+**Time saved**: 3-4 hours of manual security review + test writing
+**Money saved**: Potentially millions in prevented fraud/breaches
+**Confidence gained**: Priceless
+
+---
+
+## 🔄 Alternative Demo Scenarios
+
+### Scenario 2: "The Bug That Almost Shipped"
+- Developer fixes a critical authentication bug
+- Guardian Val catches a new vulnerability introduced by the fix
+- Multi-agent review prevents regression
+- Shows how agents catch what humans miss
+
+### Scenario 3: "Upgrading a Legacy API"
+- Project has old code (PHP 7.4)
+- Need to upgrade to PHP 8.2
+- Research agent finds breaking changes
+- Test agent generates compatibility tests
+- Validation agent catches deprecation warnings
+- Smooth upgrade with zero downtime
+
+### Scenario 4: "The Midnight Deploy"
+- Production issue at 2 AM
+- Developer is tired, makes hasty fix
+- Framework catches SQL injection vulnerability
+- Ensemble decision: "This is critical, get second opinion"
+- Gemini finds same vulnerability was fixed in library update
+- Solution: Update dependency instead of custom fix
+
+---
+
+**Ready to show how AI agents can be your team's security, quality, and best practices champions!** 🚀
