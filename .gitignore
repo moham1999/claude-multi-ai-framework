@@ -1,0 +1,45 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+*.local.yml
+*.local.json
+
+# Testing
+.agent-state/
+test-output/
+
+# Backup files
+*.bak
+*.TODO
+
+# Node modules (if examples use npm)
+node_modules/
+package-lock.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+*.egg-info/
+
+# PHP
+vendor/
+composer.lock
+
+# Java
+target/
+*.class
+
+# Logs
+*.log
+logs/

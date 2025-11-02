@@ -1,0 +1,187 @@
+{
+  "$schema": "ai-registry-schema-v1",
+  "version": "1.0",
+  "description": "Multi-AI framework registry - Defines supported AI providers and their capabilities",
+  "last_updated": "2025-11-02",
+  "supported_ais": [
+    {
+      "name": "claude",
+      "display_name": "Claude Code",
+      "context_file": "claude.md",
+      "cli_command": "claude",
+      "status": "active",
+      "capabilities": [
+        "code_implementation",
+        "file_operations",
+        "git_operations",
+        "multi_step_orchestration",
+        "subagent_spawning",
+        "complex_reasoning"
+      ],
+      "tools": [
+        "Task",
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "best_for": [
+        "Code refactoring",
+        "Bug fixes",
+        "CiviCRM extensions",
+        "Git workflows",
+        "Multi-agent coordination"
+      ],
+      "model_info": {
+        "current": "claude-sonnet-4-5",
+        "context_window": "200k tokens"
+      }
+    },
+    {
+      "name": "gemini",
+      "display_name": "Gemini CLI",
+      "context_file": "gemini.md",
+      "cli_command": "gemini",
+      "status": "active",
+      "capabilities": [
+        "large_context_analysis",
+        "web_search",
+        "latest_information",
+        "multimodal",
+        "fast_responses"
+      ],
+      "tools": [
+        "web_search",
+        "image_analysis",
+        "file_reading"
+      ],
+      "best_for": [
+        "Research on 2025+ topics",
+        "Analyzing entire codebases",
+        "Quick questions",
+        "Screenshot analysis",
+        "Latest documentation"
+      ],
+      "model_info": {
+        "pro": "gemini-2.5-pro",
+        "flash": "gemini-1.5-flash",
+        "context_window": "1M tokens"
+      }
+    },
+    {
+      "name": "gpt4",
+      "display_name": "GPT-4",
+      "context_file": "gpt4.md",
+      "cli_command": "codex",
+      "status": "planned",
+      "capabilities": [
+        "alternative_reasoning",
+        "ensemble_voting",
+        "code_review",
+        "architecture_validation"
+      ],
+      "tools": [
+        "mcp_protocol"
+      ],
+      "best_for": [
+        "Alternative perspectives",
+        "Ensemble voting",
+        "Cross-validation",
+        "Critical decisions"
+      ],
+      "model_info": {
+        "current": "gpt-4-turbo",
+        "context_window": "128k tokens"
+      },
+      "setup_required": {
+        "mcp_server": "Install MCP server for GPT-4 access",
+        "configuration": "Configure external-ai-coordinator agent",
+        "testing": "Test ensemble voting workflow"
+      }
+    },
+    {
+      "name": "llama",
+      "display_name": "Llama (Local)",
+      "context_file": "llama.md",
+      "cli_command": "llama",
+      "status": "future",
+      "capabilities": [
+        "local_inference",
+        "privacy",
+        "offline_operation",
+        "cost_free"
+      ],
+      "tools": [
+        "local_llm"
+      ],
+      "best_for": [
+        "Sensitive data processing",
+        "Offline development",
+        "Cost-free operations",
+        "Privacy-critical tasks"
+      ],
+      "model_info": {
+        "suggested": "llama-3-70b",
+        "context_window": "8k tokens"
+      },
+      "setup_required": {
+        "installation": "Install Ollama or llama.cpp",
+        "model_download": "Download Llama model weights",
+        "context_file": "Create llama.md in .claude/"
+      }
+    },
+    {
+      "name": "mistral",
+      "display_name": "Mistral AI",
+      "context_file": "mistral.md",
+      "cli_command": "mistral",
+      "status": "future",
+      "capabilities": [
+        "fast_inference",
+        "efficient",
+        "local_or_cloud",
+        "multilingual"
+      ],
+      "tools": [
+        "mistral_api"
+      ],
+      "best_for": [
+        "Fast responses",
+        "Efficient operations",
+        "European data compliance",
+        "Multilingual tasks"
+      ],
+      "model_info": {
+        "large": "mistral-large",
+        "medium": "mistral-medium",
+        "context_window": "32k tokens"
+      },
+      "setup_required": {
+        "api_key": "Obtain Mistral API key",
+        "cli_install": "Install Mistral CLI",
+        "context_file": "Create mistral.md in .claude/"
+      }
+    }
+  ],
+  "extensibility": {
+    "adding_new_ai": {
+      "steps": [
+        "1. Add entry to this JSON file with AI details",
+        "2. Create {ai_name}.md in .claude/ directory",
+        "3. Update context-sync agent to include new file",
+        "4. Update init-project.sh to generate new context file",
+        "5. Test with new AI CLI to verify context loading"
+      ]
+    },
+    "context_file_template": ".claude/templates/ai-context-template.md",
+    "documentation": "See ~/.claude/docs/adding-new-ai.md"
+  },
+  "usage_notes": {
+    "routing": "Use /route-ai command to intelligently select best AI for task",
+    "ensemble": "Use /ensemble-decide for multi-AI voting on critical decisions",
+    "context_sync": "session-closer agent automatically syncs all context files",
+    "custom_ai": "Framework supports any AI with CLI interface - just add to registry"
+  }
+}
