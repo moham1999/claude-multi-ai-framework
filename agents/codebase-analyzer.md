@@ -270,10 +270,13 @@ test -d ~/claude-multi-ai-framework/skills && ls -1 ~/claude-multi-ai-framework/
 
 ### Step 8: Generate Structured Reports
 
+**IMPORTANT**: The examples below use `{placeholders}` to show the report structure. When you generate actual reports, replace ALL placeholders with real detected values from the project analysis.
+
 **Report 1: JSON Status File**
 
 Create: `.agent-state/communication/codebase-analyzer-status.json`
 
+**Example template (replace {placeholders} with actual values):**
 ```json
 {
   "agent": "codebase-analyzer",
@@ -332,6 +335,7 @@ Create: `.agent-state/communication/codebase-analyzer-status.json`
 
 Create: `.agent-state/communication/codebase-analysis.md`
 
+**Example template (replace {placeholders} with actual values):**
 ```markdown
 # Codebase Analysis Report
 
