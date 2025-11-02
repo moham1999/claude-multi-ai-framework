@@ -291,8 +291,8 @@ Create: `.agent-state/communication/codebase-analyzer-status.json`
     }
   },
   "frameworks": {
-    "primary": "CiviCRM",
-    "testing": "PHPUnit"
+    "primary": "{Framework Name}",
+    "testing": "{Testing Framework}"
   },
   "project_scale": "medium",
   "adapters_needed": {
@@ -320,9 +320,9 @@ Create: `.agent-state/communication/codebase-analyzer-status.json`
     ]
   },
   "recommendations": {
-    "immediate": ["Test php-validation adapter on sample file"],
-    "short_term": ["Create php-testing adapter if scaling tests"],
-    "long_term": ["Consider civicrm-integration adapter"]
+    "immediate": ["Test {language}-validation adapter on sample file"],
+    "short_term": ["Create {language}-testing adapter if scaling tests"],
+    "long_term": ["Consider {framework}-integration adapter if needed"]
   },
   "ready_for_user_review": true
 }
@@ -355,9 +355,9 @@ Create: `.agent-state/communication/codebase-analysis.md`
 - **Test Files**: 24 PHPUnit tests
 
 ### Framework Stack
-- **Primary**: CiviCRM 5.x
-- **Testing**: PHPUnit
-- **Frontend**: jQuery (minimal)
+- **Primary**: {Framework Name} {version}
+- **Testing**: {Testing Framework}
+- **Frontend**: {Frontend Framework} (if applicable)
 
 ### Project Scale
 **Medium** - 180 total files, ~10K lines of code
@@ -369,9 +369,9 @@ Create: `.agent-state/communication/codebase-analysis.md`
 ✅ **Context file exists**: `.claude/claude.md`
 
 **Extracted Info**:
-- Tech Stack: PHP 8.x, CiviCRM, MySQL
-- Coding Standards: PSR-12
-- Testing: PHPUnit
+- Tech Stack: {Language} {version}, {Framework}, {Database}
+- Coding Standards: {Standards}
+- Testing: {Testing Framework}
 - Multi-AI: Claude Code + Gemini CLI
 
 **Recommendation**: Context file well-maintained, no changes needed.
@@ -386,7 +386,7 @@ Create: `.agent-state/communication/codebase-analysis.md`
 - **Status**: ✅ EXISTS
 - **Location**: `~/.claude/skills/php-validation.md`
 - **Size**: 2,938 lines
-- **Capabilities**: PSR-12 linting, security checks, CiviCRM validation
+- **Capabilities**: {Standards} linting, security checks, {framework}-specific validation
 - **Recommendation**: READY TO USE - Test on sample file
 
 ### Important (Recommended)
@@ -426,7 +426,7 @@ Create: `.agent-state/communication/codebase-analysis.md`
 
 ### Immediate Actions (Now)
 1. **Test php-validation adapter**
-   - Run code-validator on `src/Services/DonorExportService.php`
+   - Run code-validator on `{example-file-path}`
    - Verify adapter loads correctly
    - Confirm validation rules work
    - Time: ~5 minutes
@@ -444,7 +444,7 @@ Create: `.agent-state/communication/codebase-analysis.md`
    - **Defer until**: Scaling justified
 
 4. **Create civicrm-integration adapter**
-   - **Trigger**: Heavy CiviCRM customization
+   - **Trigger**: Heavy {framework} customization
    - **Trigger**: Extension development workflow
    - **Defer until**: Enhanced integration needed
 
@@ -463,7 +463,7 @@ Create: `.agent-state/communication/codebase-analysis.md`
 **Decision Maker**: [User to approve]
 
 #### Context
-- CiviCRM project with 150 PHP files
+- {Framework} project with {N} {language} files
 - PSR-12 standards required
 - Security validation needed
 - php-validation adapter already exists (2,938 lines)
@@ -479,7 +479,7 @@ Test and deploy existing php-validation adapter WITHOUT modifications.
 
 #### Implementation Plan
 1. Deploy code-validator agent (generic version)
-2. Test on DonorExportService.php
+2. Test on {example-service-file}
 3. Review validation output
 4. Adjust if needed
 5. Document in project context file
@@ -489,7 +489,7 @@ Test and deploy existing php-validation adapter WITHOUT modifications.
 ## Questions for User
 
 ### 1. Test Now?
-Should we run a quick validation test on `DonorExportService.php` to verify the framework works end-to-end?
+Should we run a quick validation test on `{example-file}` to verify the framework works end-to-end?
 
 **Recommendation**: YES - Takes 5 minutes, validates entire system
 
@@ -501,11 +501,11 @@ Current project has 24 test files. Plan to scale testing significantly?
 
 **Recommendation**: DEFER - Current scale manageable without adapter
 
-### 3. CiviCRM Integration Depth?
-Do you need enhanced CiviCRM-specific validation beyond basic checks?
+### 3. {Framework} Integration Depth?
+Do you need enhanced {framework}-specific validation beyond basic checks?
 
-- **Current**: Generic CiviCRM checks (API v4, permissions, escaping)
-- **Enhanced**: Extension patterns, hook validation, custom validators
+- **Current**: Generic {framework} checks
+- **Enhanced**: Framework-specific patterns, hook validation, custom validators
 
 **Recommendation**: Start with basic, enhance if needed
 
@@ -521,7 +521,7 @@ Should we add "Code Validation" section to `.claude/claude.md` with usage exampl
 **User Decisions Needed**:
 1. ☐ Approve testing php-validation adapter
 2. ☐ Decide on testing strategy (scale or defer)
-3. ☐ Decide on CiviCRM integration depth
+3. ☐ Decide on {framework} integration depth (if applicable)
 4. ☐ Approve documentation additions
 
 **After Approval**:
@@ -549,7 +549,7 @@ Total Files: 180
 
 ### Dependencies
 **PHP (composer.json)**:
-- CiviCRM 5.x (via Docker)
+- {Framework} {version} (deployment method)
 - PHPUnit (dev dependency)
 
 **JavaScript (package.json)**:
