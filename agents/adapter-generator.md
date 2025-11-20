@@ -133,6 +133,187 @@ description: Comprehensive validation rules for {Language}...
 ```
 ```
 
+**Example: Python Validation Adapter**
+```markdown
+# Python Validation Adapter
+
+## Linter Configuration
+
+### Primary Linter: pylint
+- Tool: pylint
+- Standards: PEP-8
+- Config: .pylintrc or pyproject.toml
+- Command: `pylint --rcfile=.pylintrc {file}`
+
+### Code Formatter: black
+- Standards: Black style guide
+- Command: `black --check {file}`
+
+## Security Patterns
+
+### 1. SQL Injection
+**Pattern**: Raw SQL with string formatting
+**Detection**:
+```bash
+grep -E "(execute|raw)\s*\(\s*f['\"]|\.format\(" --include="*.py"
+```
+**Severity**: CRITICAL
+**Example vulnerable code**:
+```python
+# VULNERABLE
+query = f"SELECT * FROM users WHERE id = {user_id}"
+cursor.execute(query)
+
+# SECURE
+cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+```
+
+### 2. Command Injection
+**Pattern**: Using shell=True or os.system
+**Detection**:
+```bash
+grep -E "shell\s*=\s*True|os\.system|subprocess\.call.*shell" --include="*.py"
+```
+**Severity**: CRITICAL
+```
+
+**Example: JavaScript Validation Adapter**
+```markdown
+# JavaScript Validation Adapter
+
+## Linter Configuration
+
+### Primary Linter: ESLint
+- Tool: eslint
+- Standards: Airbnb Style Guide
+- Config: .eslintrc.json
+- Command: `eslint {file}`
+
+### Code Formatter: Prettier
+- Command: `prettier --check {file}`
+
+## Security Patterns
+
+### 1. XSS (Cross-Site Scripting)
+**Pattern**: innerHTML, dangerouslySetInnerHTML
+**Detection**:
+```bash
+grep -E "innerHTML|dangerouslySetInnerHTML|document\.write" --include="*.js" --include="*.jsx"
+```
+**Severity**: HIGH
+**Example vulnerable code**:
+```javascript
+// VULNERABLE
+element.innerHTML = userInput;
+
+// SECURE
+element.textContent = userInput;
+// Or use DOMPurify for rich content
+element.innerHTML = DOMPurify.sanitize(userInput);
+```
+
+### 2. Prototype Pollution
+**Pattern**: Unsafe object merging
+**Detection**:
+```bash
+grep -E "Object\.assign.*\[\s*key\s*\]|merge.*prototype" --include="*.js"
+```
+**Severity**: HIGH
+```
+
+**Example: PHP Validation Adapter**
+```markdown
+# PHP Validation Adapter
+
+## Linter Configuration
+
+### Primary Linter: PHP_CodeSniffer
+- Tool: phpcs
+- Standards: PSR-12
+- Config: phpcs.xml or phpcs.xml.dist
+- Command: `phpcs --standard=PSR12 {file}`
+
+### Static Analysis: PHPStan
+- Command: `phpstan analyse {file} --level=8`
+
+## Security Patterns
+
+### 1. SQL Injection
+**Pattern**: Direct SQL concatenation
+**Detection**:
+```bash
+grep -E "\\\$.*\.\s*['\"]SELECT|\\\$.*\.\s*['\"]INSERT" --include="*.php"
+```
+**Severity**: CRITICAL
+**Example vulnerable code**:
+```php
+// VULNERABLE
+$query = "SELECT * FROM users WHERE id = " . $_GET['id'];
+
+// SECURE (PDO)
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->execute([$_GET['id']]);
+
+// SECURE (Laravel)
+User::where('id', $userId)->first();
+```
+
+### 2. XSS (Cross-Site Scripting)
+**Pattern**: Unescaped output
+**Detection**:
+```bash
+grep -E "echo.*\\\$_(GET|POST|REQUEST)|print.*\\\$_(GET|POST)" --include="*.php"
+```
+**Severity**: HIGH
+```
+
+**Example: Java Validation Adapter**
+```markdown
+# Java Validation Adapter
+
+## Linter Configuration
+
+### Primary Linter: Checkstyle
+- Tool: checkstyle
+- Standards: Google Java Style Guide
+- Config: checkstyle.xml
+- Command: `checkstyle -c checkstyle.xml {file}`
+
+### Static Analysis: PMD
+- Command: `pmd check -d {file} -R rulesets/java/quickstart.xml`
+
+## Security Patterns
+
+### 1. SQL Injection
+**Pattern**: String concatenation in SQL
+**Detection**:
+```bash
+grep -E "executeQuery.*\\+|createStatement.*\\+" --include="*.java"
+```
+**Severity**: CRITICAL
+**Example vulnerable code**:
+```java
+// VULNERABLE
+String query = "SELECT * FROM users WHERE id = " + userId;
+Statement stmt = connection.createStatement();
+ResultSet rs = stmt.executeQuery(query);
+
+// SECURE
+String query = "SELECT * FROM users WHERE id = ?";
+PreparedStatement pstmt = connection.prepareStatement(query);
+pstmt.setInt(1, userId);
+ResultSet rs = pstmt.executeQuery();
+```
+
+### 2. XXE (XML External Entity)
+**Pattern**: Unsafe XML parsing
+**Detection**:
+```bash
+grep -E "DocumentBuilderFactory|SAXParserFactory" --include="*.java"
+```
+**Severity**: HIGH
+```
+
 #### Testing Adapters
 
 **Purpose**: Provide testing patterns, assertions, mocking strategies for test-implementer agent
@@ -194,6 +375,358 @@ description: Comprehensive testing patterns for {Language}...
 - Concurrent access
 
 [Language-specific edge case examples]
+```
+
+**Example: Python Testing Adapter**
+```markdown
+# Python Testing Adapter
+
+## Testing Framework
+
+### Primary Framework: pytest
+- Command: `pytest tests/`
+- Config: pytest.ini or pyproject.toml
+- Plugins: pytest-django, pytest-cov, pytest-asyncio
+
+## Test Structure Patterns
+
+### Test File Naming
+- Pattern: `test_*.py` or `*_test.py`
+- Location: `tests/` directory
+
+### Test Function Naming
+- Convention: `test_should_verb_when_condition`
+- Example: `test_should_return_user_when_id_exists`
+
+## Assertion Patterns
+
+```python
+# Equality
+assert result == expected
+assert result != unexpected
+
+# Type checks
+assert isinstance(result, User)
+assert type(result) is User
+
+# Collections
+assert len(users) == 5
+assert user in users
+assert 'key' in dictionary
+
+# Exceptions
+import pytest
+with pytest.raises(ValueError):
+    service.create_user(None)
+
+with pytest.raises(ValueError, match="Invalid email"):
+    service.create_user({"email": "invalid"})
+```
+
+## Mocking Strategies
+
+```python
+from unittest.mock import Mock, patch, MagicMock
+
+# Mock external API
+@patch('src.payment_service.PaymentAPI')
+def test_payment(mock_api):
+    mock_api.return_value.charge.return_value = {'status': 'success'}
+    result = service.process_payment(100.00)
+    assert result['status'] == 'success'
+
+# Mock database
+@pytest.fixture
+def mock_db(mocker):
+    return mocker.patch('src.database.connection')
+```
+
+## Edge Case Templates
+
+```python
+def test_should_raise_error_when_none_input():
+    with pytest.raises(ValueError):
+        service.process(None)
+
+def test_should_handle_empty_list():
+    result = service.process([])
+    assert result == []
+
+def test_should_handle_large_input():
+    large_data = ['item'] * 10000
+    result = service.process(large_data)
+    assert len(result) == 10000
+```
+```
+
+**Example: JavaScript/TypeScript Testing Adapter**
+```markdown
+# JavaScript Testing Adapter
+
+## Testing Framework
+
+### Primary Framework: Jest
+- Command: `npm test` or `jest`
+- Config: jest.config.js
+- Extensions: Testing Library for React
+
+## Test Structure Patterns
+
+### Test File Naming
+- Pattern: `*.test.js`, `*.test.ts`, `*.spec.js`
+- Location: `__tests__/` or `tests/` or co-located with source
+
+### Test Function Naming
+- Convention: `'should verb when condition'`
+- Example: `'should return user when id exists'`
+
+## Assertion Patterns
+
+```javascript
+// Equality
+expect(result).toBe(expected);
+expect(result).toEqual(expectedObject);
+expect(result).not.toBe(unexpected);
+
+// Type checks
+expect(result).toBeInstanceOf(User);
+expect(typeof result).toBe('string');
+
+// Collections
+expect(users).toHaveLength(5);
+expect(users).toContain(user);
+expect(object).toHaveProperty('key', 'value');
+
+// Exceptions
+expect(() => service.createUser(null)).toThrow();
+expect(() => service.createUser(null)).toThrow('Invalid input');
+expect(async () => await service.fetch()).rejects.toThrow();
+```
+
+## Mocking Strategies
+
+```javascript
+// Mock modules
+jest.mock('../src/paymentAPI');
+
+// Mock functions
+const mockFn = jest.fn().mockReturnValue('result');
+const mockFn = jest.fn().mockResolvedValue({ data: 'value' });
+
+// Spy on methods
+const spy = jest.spyOn(service, 'method');
+
+// Verify calls
+expect(mockFn).toHaveBeenCalledWith(arg1, arg2);
+expect(mockFn).toHaveBeenCalledTimes(1);
+```
+
+## Edge Case Templates
+
+```javascript
+it('should throw error when input is null', () => {
+    expect(() => service.process(null)).toThrow();
+});
+
+it('should handle empty array', () => {
+    const result = service.process([]);
+    expect(result).toEqual([]);
+});
+
+it('should handle async errors', async () => {
+    await expect(service.fetchData()).rejects.toThrow('Network error');
+});
+```
+```
+
+**Example: PHP Testing Adapter**
+```markdown
+# PHP Testing Adapter
+
+## Testing Framework
+
+### Primary Framework: PHPUnit
+- Command: `vendor/bin/phpunit`
+- Config: phpunit.xml
+- Extensions: Laravel testing utilities, Pest
+
+## Test Structure Patterns
+
+### Test File Naming
+- Pattern: `*Test.php`
+- Location: `tests/Unit/` and `tests/Feature/`
+
+### Test Method Naming
+- Convention: `shouldVerbWhenCondition` or `testVerbWhenCondition`
+- Example: `shouldReturnUserWhenIdExists`
+
+## Assertion Patterns
+
+```php
+// Equality
+$this->assertEquals($expected, $result);
+$this->assertSame($expected, $result);
+$this->assertNotEquals($unexpected, $result);
+
+// Type checks
+$this->assertInstanceOf(User::class, $result);
+$this->assertIsString($result);
+
+// Collections
+$this->assertCount(5, $users);
+$this->assertContains($user, $users);
+$this->assertArrayHasKey('key', $result);
+
+// Exceptions
+$this->expectException(InvalidArgumentException::class);
+$this->expectExceptionMessage('Invalid email');
+$service->createUser(null);
+```
+
+## Mocking Strategies
+
+```php
+// Mock objects
+$mockApi = $this->createMock(PaymentAPI::class);
+$mockApi->method('charge')
+    ->willReturn(['status' => 'success']);
+
+// Partial mocks
+$partialMock = $this->getMockBuilder(Service::class)
+    ->onlyMethods(['externalCall'])
+    ->getMock();
+
+// Verify calls
+$mockApi->expects($this->once())
+    ->method('charge')
+    ->with(100.00, 'USD');
+```
+
+## Edge Case Templates
+
+```php
+/** @test */
+public function shouldThrowExceptionWhenInputIsNull(): void
+{
+    $this->expectException(InvalidArgumentException::class);
+    $this->service->process(null);
+}
+
+/** @test */
+public function shouldHandleEmptyArray(): void
+{
+    $result = $this->service->process([]);
+    $this->assertIsArray($result);
+    $this->assertEmpty($result);
+}
+
+/** @test */
+public function shouldHandleLargeInput(): void
+{
+    $largeData = array_fill(0, 10000, 'item');
+    $result = $this->service->process($largeData);
+    $this->assertCount(10000, $result);
+}
+```
+```
+
+**Example: Java Testing Adapter**
+```markdown
+# Java Testing Adapter
+
+## Testing Framework
+
+### Primary Framework: JUnit 5
+- Command: `mvn test` or `gradle test`
+- Config: pom.xml or build.gradle
+- Extensions: Mockito, AssertJ
+
+## Test Structure Patterns
+
+### Test File Naming
+- Pattern: `*Test.java`
+- Location: `src/test/java/`
+
+### Test Method Naming
+- Convention: `shouldVerbWhenCondition`
+- Example: `shouldReturnUserWhenIdExists`
+
+## Assertion Patterns
+
+```java
+import static org.junit.jupiter.api.Assertions.*;
+
+// Equality
+assertEquals(expected, result);
+assertNotEquals(unexpected, result);
+
+// Type checks
+assertInstanceOf(User.class, result);
+assertTrue(result instanceof User);
+
+// Collections
+assertEquals(5, users.size());
+assertTrue(users.contains(user));
+assertNotNull(result);
+
+// Exceptions
+assertThrows(IllegalArgumentException.class, () -> {
+    service.createUser(null);
+});
+
+Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+    service.createUser(null);
+});
+assertEquals("Invalid input", exception.getMessage());
+```
+
+## Mocking Strategies
+
+```java
+import static org.mockito.Mockito.*;
+import org.mockito.Mock;
+
+@Mock
+private PaymentAPI mockApi;
+
+@Test
+void testPayment() {
+    // Setup mock
+    when(mockApi.charge(100.00, "USD"))
+        .thenReturn(new PaymentResponse("success"));
+
+    // Verify call
+    verify(mockApi, times(1)).charge(100.00, "USD");
+
+    // Verify no interactions
+    verifyNoMoreInteractions(mockApi);
+}
+```
+
+## Edge Case Templates
+
+```java
+@Test
+void shouldThrowExceptionWhenInputIsNull() {
+    assertThrows(IllegalArgumentException.class, () -> {
+        service.process(null);
+    });
+}
+
+@Test
+void shouldHandleEmptyList() {
+    List<String> empty = Collections.emptyList();
+    List<String> result = service.process(empty);
+    assertTrue(result.isEmpty());
+}
+
+@Test
+void shouldHandleLargeInput() {
+    List<String> large = Collections.nCopies(10000, "item");
+    List<String> result = service.process(large);
+    assertEquals(10000, result.size());
+}
+```
 ```
 
 #### Research Adapters
@@ -565,7 +1098,7 @@ For each approved adapter:
 - Linters: PHP_CodeSniffer (phpcs), PHPStan
 - Security: 60+ patterns (SQL injection, XSS, file upload, etc.)
 - Standards: PSR-12
-- Framework: CiviCRM / Laravel / Symfony patterns
+- Framework: Laravel / Symfony / CodeIgniter patterns
 - Commands: `phpcs --standard=PSR12`, `phpstan analyze`
 
 **Testing** (~2,100 lines - template):
@@ -573,7 +1106,7 @@ For each approved adapter:
 - Assertions: assertEquals(), assertSame(), expectException()
 - Mocking: createMock(), prophecy
 - Edge cases: null, empty strings, invalid types, database rollback
-- Framework: Laravel factories, CiviCRM test utilities
+- Framework: Laravel factories, Symfony test utilities
 
 ### Java Adapter Content
 

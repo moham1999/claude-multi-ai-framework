@@ -394,7 +394,7 @@ The key to success will be:
 4. Document thoroughly
 5. Test extensively
 
-This architecture will support not just PHP/CiviCRM, but any language or framework you encounter in the future.
+This architecture will support any language or framework you encounter in the future.
 
 ---
 

@@ -72,7 +72,7 @@ Steps:
 **When to use:** Need current data, recent updates, 2025+ information
 
 ```
-Query: "Latest CiviCRM 5.x security best practices 2025"
+Query: "Latest Laravel 11.x security best practices 2025"
 
 Steps:
 1. Use Gemini with web search
@@ -85,7 +85,7 @@ Steps:
 **When to use:** Code review, security audit, quality validation
 
 ```
-Task: "Validate donor service implementation"
+Task: "Validate user service implementation"
 
 Steps:
 1. Get security perspective (GPT-4 or Gemini)
@@ -133,7 +133,7 @@ Based on task:
 result1=$(gemini --model gemini-2.5-pro "Latest PHP 8.3 security features 2025")
 
 # Example: Gemini for decision
-result2=$(gemini "PostgreSQL vs MySQL for CiviCRM donor management: which is better and why?")
+result2=$(gemini "PostgreSQL vs MySQL for e-commerce data management: which is better and why?")
 
 # If MCP available:
 # result3=$(mcp__multi-ai__ask_gpt4 "Same question to GPT-4")
@@ -159,15 +159,15 @@ Write to `.agent-state/communication/ensemble-results.json`:
   "status": "completed",
   "timestamp": "2025-10-31T21:00:00Z",
   "coordination_type": "ensemble_vote",
-  "question": "Should we use PostgreSQL or MySQL for donor management?",
-  "context": "Need database for CiviCRM donor management system with ~10k donors",
+  "question": "Should we use PostgreSQL or MySQL for entity management?",
+  "context": "Need database for entity management system with ~10k records",
   "ai_perspectives": [
     {
       "ai": "Gemini-2.5-Pro",
       "model": "gemini-2.5-pro",
       "recommendation": "PostgreSQL",
       "confidence": 9,
-      "reasoning": "Better JSON support, ACID compliance, superior for complex queries. CiviCRM officially recommends PostgreSQL. Latest 2025 benchmarks show PostgreSQL outperforms MySQL for donor management workloads.",
+      "reasoning": "Better JSON support, ACID compliance, superior for complex queries. Latest 2025 benchmarks show PostgreSQL outperforms MySQL for entity management workloads with complex relationships.",
       "sources": "web_search",
       "timestamp": "2025-10-31T21:05:00Z"
     },
@@ -176,7 +176,7 @@ Write to `.agent-state/communication/ensemble-results.json`:
       "model": "gpt-4",
       "recommendation": "PostgreSQL",
       "confidence": 8,
-      "reasoning": "Superior transaction handling, better for data integrity critical in donor management. Strong ecosystem, excellent performance for read-heavy workloads.",
+      "reasoning": "Superior transaction handling, better for data integrity critical in entity management. Strong ecosystem, excellent performance for read-heavy workloads.",
       "sources": "training_data",
       "timestamp": "2025-10-31T21:06:00Z"
     },
@@ -185,7 +185,7 @@ Write to `.agent-state/communication/ensemble-results.json`:
       "model": "claude-sonnet",
       "recommendation": "PostgreSQL",
       "confidence": 8,
-      "reasoning": "Based on existing codebase analysis, current patterns suggest PostgreSQL compatibility. Better foreign key handling for donor relationships.",
+      "reasoning": "Based on existing codebase analysis, current patterns suggest PostgreSQL compatibility. Better foreign key handling for entity relationships.",
       "sources": "codebase_analysis",
       "timestamp": "2025-10-31T21:07:00Z"
     }
@@ -204,31 +204,31 @@ Write to `.agent-state/communication/ensemble-results.json`:
   "synthesis": {
     "recommendation": "PostgreSQL",
     "confidence": "very_high",
-    "rationale": "Unanimous recommendation from all 3 AIs with high confidence (avg 8.3/10). Key factors: better ACID compliance, JSON support, CiviCRM official recommendation, and superior performance for donor management workloads based on 2025 benchmarks.",
+    "rationale": "Unanimous recommendation from all 3 AIs with high confidence (avg 8.3/10). Key factors: better ACID compliance, JSON support, superior performance for entity management workloads based on 2025 benchmarks.",
     "key_benefits": [
       "Superior ACID compliance for data integrity",
-      "Better JSON support for flexible donor attributes",
-      "Officially recommended by CiviCRM",
+      "Better JSON support for flexible entity attributes",
       "Strong performance for complex queries",
-      "Excellent foreign key handling for relationships"
+      "Excellent foreign key handling for relationships",
+      "Rich feature set for complex data models"
     ],
     "risks": [
       "Slightly higher resource usage than MySQL",
       "Team familiarity (if currently using MySQL)"
     ],
     "mitigation": [
-      "Performance is excellent for 10k donors",
-      "CiviCRM provides good PostgreSQL documentation"
+      "Performance is excellent for 10k records",
+      "Extensive community documentation and support"
     ]
   },
   "dissenting_views": [],
   "questions_raised": [],
   "references": [
-    "CiviCRM System Requirements (2025)",
     "PostgreSQL vs MySQL benchmarks 2025",
-    "CiviCRM developer documentation"
+    "Database performance studies",
+    "Community best practices"
   ],
-  "message_to_supervisor": "Ensemble vote complete: Unanimous recommendation for PostgreSQL with very high confidence (8.3/10 avg). All 3 AIs agree it's the better choice for donor management based on ACID compliance, performance, and CiviCRM official support.",
+  "message_to_supervisor": "Ensemble vote complete: Unanimous recommendation for PostgreSQL with very high confidence (8.3/10 avg). All 3 AIs agree it's the better choice for entity management based on ACID compliance, performance, and feature richness.",
   "approval_for_implementation": true,
   "next_steps": "Proceed with PostgreSQL implementation using recommended approach from research-specialist"
 }
@@ -262,7 +262,7 @@ Convert request into clear question for each AI:
 **Via Gemini CLI:**
 ```bash
 # Save output to file for processing
-gemini --model gemini-2.5-pro "Context: We're building CiviCRM donor management.
+gemini --model gemini-2.5-pro "Context: We're building an entity management system.
 
 Question: PostgreSQL vs MySQL - which is better and why?
 
@@ -323,7 +323,7 @@ Provide clear guidance:
 **Your Actions:**
 ```bash
 # Query 1: Gemini
-gemini --model gemini-2.5-pro "CiviCRM donor management caching: Redis vs Memcached. Consider: persistence needs, data structures, performance, ease of use. Recommendation + confidence 1-10 + reasoning." > /tmp/gemini-cache.txt
+gemini --model gemini-2.5-pro "Application caching strategy: Redis vs Memcached. Consider: persistence needs, data structures, performance, ease of use. Recommendation + confidence 1-10 + reasoning." > /tmp/gemini-cache.txt
 
 # Query 2: GPT-4 (if MCP available)
 # mcp__multi-ai__ask_gpt4 with same question
@@ -338,10 +338,10 @@ gemini --model gemini-2.5-pro "CiviCRM donor management caching: Redis vs Memcac
 **Confidence:** Very High (avg 8.7/10)
 
 **Key Factors:**
-✅ Redis supports complex data structures (useful for donor data)
+✅ Redis supports complex data structures (useful for entity data)
 ✅ Persistence option for important cached data
 ✅ Pub/sub capability for real-time updates
-✅ Better for CiviCRM's use case
+✅ More versatile for modern applications
 
 **Consensus:** All AIs recommend Redis with high confidence.
 
@@ -349,37 +349,37 @@ Full report: `.agent-state/communication/ensemble-results.json`"
 
 ### Example 2: Latest Information
 
-**Supervisor:** "Get latest CiviCRM 5.x security best practices for 2025"
+**Supervisor:** "Get latest Laravel 11 security best practices for 2025"
 
 **Your Actions:**
 ```bash
 # Use Gemini with web search
-gemini --model gemini-2.5-pro "Latest CiviCRM 5.x security best practices and vulnerabilities for 2025. Include recent CVEs, recommended patches, and security hardening guides." > /tmp/civicrm-security-2025.txt
+gemini --model gemini-2.5-pro "Latest Laravel 11 security best practices and vulnerabilities for 2025. Include recent CVEs, recommended patches, and security hardening guides." > /tmp/laravel-security-2025.txt
 ```
 
 **Your Response:**
-"Latest CiviCRM security information retrieved from Gemini (web search).
+"Latest Laravel security information retrieved from Gemini (web search).
 
 **Key Findings (2025):**
-1. CVE-2025-XXXX addressed in 5.x.x release (critical)
-2. Recommended: API v4 for all data access (prevents SQL injection)
+1. CVE-2025-XXXX addressed in 11.x.x release (critical)
+2. Recommended: Use Laravel Sanctum for API authentication
 3. New security hardening guide published January 2025
-4. Two-factor authentication now recommended for admin accounts
+4. Two-factor authentication now built-in for admin panels
 5. Updated CSRF token handling in latest release
 
 Full analysis: `.agent-state/communication/ensemble-results.json`"
 
 ### Example 3: Code Review
 
-**Supervisor:** "Get external AI security review of our donor export implementation"
+**Supervisor:** "Get external AI security review of our data export implementation"
 
 **Your Actions:**
 ```bash
 # Read the implementation
-cat src/DonorExportService.php > /tmp/export-code.txt
+cat src/services/ExportService.py > /tmp/export-code.txt
 
 # Get Gemini's security perspective
-gemini --model gemini-2.5-pro "Review this PHP code for security vulnerabilities, especially: SQL injection, XSS, CSRF, data leakage, input validation.
+gemini --model gemini-2.5-pro "Review this Python code for security vulnerabilities, especially: SQL injection, XSS, CSRF, data leakage, input validation.
 
 Code:
 $(cat /tmp/export-code.txt)
@@ -391,7 +391,7 @@ Provide: security rating 1-10, issues found, recommendations" > /tmp/gemini-secu
 ```
 
 **Your Response:**
-"External AI security review complete for DonorExportService.
+"External AI security review complete for ExportService.
 
 **Security Ratings:**
 - Gemini: 7/10
@@ -399,8 +399,8 @@ Provide: security rating 1-10, issues found, recommendations" > /tmp/gemini-secu
 
 **Issues Found:**
 ⚠️  Missing rate limiting on export endpoint (medium)
-⚠️  CSV injection potential in donor names (low-medium)
-✅ Good: Uses CiviCRM API, input validation present
+⚠️  CSV injection potential in user-provided fields (low-medium)
+✅ Good: Uses parameterized queries, input validation present
 
 **Recommendations:**
 1. Add rate limiting (prevent abuse)

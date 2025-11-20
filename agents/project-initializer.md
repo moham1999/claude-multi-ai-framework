@@ -397,10 +397,10 @@ The existing setup follows current standards:
 
 ## Language Detection
 
-**From existing context file**:
-- Primary Language: PHP 8.x
-- Framework: CiviCRM
-- Testing: PHPUnit
+**From existing context file (examples)**:
+- Primary Language: Python 3.11 / PHP 8.x / TypeScript 5.x
+- Framework: Django / Laravel / React
+- Testing: pytest / PHPUnit / Jest
 
 **Recommendation**: Run codebase-analyzer for comprehensive analysis
 
@@ -537,7 +537,7 @@ Should we run codebase-analyzer to determine language adapters?
 - **Yes** - Get full adapter recommendations now
 - **No** - Defer until actually validating code
 
-**Recommendation**: Defer - You already know it's PHP/CiviCRM
+**Recommendation**: Defer - Usually you already know your project's tech stack
 
 ### 3. Preserve Existing Context?
 
@@ -571,6 +571,7 @@ After setup, create commit?
 - claude.md exists with project context
 - Missing: settings.json, multi-AI files, hooks
 - Goal: Make framework fully usable with minimal disruption
+- Any language/framework supported by the multi-AI system
 
 #### Decision
 Add missing framework components while preserving existing work.
@@ -583,7 +584,7 @@ Add missing framework components while preserving existing work.
 5. Defer codebase analysis until needed
 
 #### Consequences
-- ✅ Framework immediately usable
+- ✅ Framework immediately usable across any language
 - ✅ Multi-AI support enabled
 - ✅ Existing context preserved
 - ✅ Minimal disruption

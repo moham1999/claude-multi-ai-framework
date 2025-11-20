@@ -29,29 +29,29 @@ Research the following development technology: **$ARGUMENTS**
 [Provide actual installation steps]
 ```
 
-```php
+```
 // Configuration (if applicable)
-[Provide configuration examples]
+[Provide configuration examples in the appropriate language]
 ```
 
 ### 4. Integration Analysis
 
-**Compatibility with our stack:**
-- CiviCRM: ✓/✗
-- PHP 8.x: ✓/✗
-- MySQL: ✓/✗
+**Compatibility with project stack:**
+- Language/Runtime Version: ✓/✗
+- Database/Storage: ✓/✗
+- Framework: ✓/✗
 - Any conflicts or considerations?
 
 ### 5. Code Examples
 
-```php
+```
 // Basic usage example
-[Provide working code example]
+[Provide working code example in the appropriate language]
 ```
 
-```php
+```
 // Advanced usage example
-[Provide advanced example relevant to our use case]
+[Provide advanced example relevant to the use case]
 ```
 
 ### 6. Pros & Cons

@@ -263,7 +263,7 @@ Monolithic Laravel application
 ## Proposed Change
 Split into microservices:
 - Auth service
-- Donor service
+- User service
 - Reporting service
 - Payment service
 

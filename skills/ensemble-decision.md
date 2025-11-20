@@ -25,7 +25,7 @@ This skill activates when user request includes:
 ### Step 1: Identify Decision
 
 Extract the decision question from user request:
-- "PostgreSQL vs MySQL" → "Which database for donor management?"
+- "PostgreSQL vs MySQL" → "Which database for application data?"
 - "Redis vs Memcached" → "Which caching solution?"
 - "Should we use repository pattern?" → "Best data access pattern?"
 
@@ -124,15 +124,15 @@ Confidence: VERY HIGH
 
 ## Example Workflow
 
-**User:** "Should we use PostgreSQL or MySQL for our CiviCRM donor database?"
+**User:** "Should we use REST API or GraphQL for our application data layer?"
 
 **Automatic Ensemble Voting:**
 
 ```
 🗳️  Ensemble decision mode activated
 
-Question: PostgreSQL vs MySQL for CiviCRM donor management
-Context: ~10k donors, CiviCRM 5.x, need reliability and performance
+Question: REST API vs GraphQL for application data layer
+Context: Multi-client app, complex data relationships, mobile + web clients
 
 Spawning AI perspectives...
 
@@ -151,35 +151,37 @@ Vote Results:
 ┌─────────────────┬─────────────┬────────┬──────────────────────┐
 │ AI              │ Recommends  │ Conf.  │ Key Reason          │
 ├─────────────────┼─────────────┼────────┼──────────────────────┤
-│ Claude-Tech     │ PostgreSQL  │ 8/10   │ JSON support, ACID  │
-│ Claude-Sec      │ PostgreSQL  │ 9/10   │ Better integrity    │
-│ Claude-Perf     │ PostgreSQL  │ 7/10   │ Good performance    │
-│ GPT-4           │ PostgreSQL  │ 8/10   │ Mature ecosystem    │
-│ Gemini (2025)   │ PostgreSQL  │ 9/10   │ Latest benchmarks   │
+│ Claude-Tech     │ GraphQL     │ 8/10   │ Query flexibility   │
+│ Claude-Sec      │ GraphQL     │ 7/10   │ Fine-grained control│
+│ Claude-Perf     │ REST        │ 7/10   │ Simpler caching     │
+│ GPT-4           │ GraphQL     │ 8/10   │ Mobile optimization │
+│ Gemini (2025)   │ GraphQL     │ 8/10   │ 2025 ecosystem      │
 └─────────────────┴─────────────┴────────┴──────────────────────┘
 
 📊 Consensus Analysis:
-✅ Unanimous recommendation: PostgreSQL
-✅ Confidence: VERY HIGH (avg 8.2/10)
-✅ Agreement level: 5/5 (100%)
+✅ Strong majority: GraphQL (4/5)
+✅ Confidence: HIGH (avg 7.6/10)
+✅ Agreement level: 4/5 (80%)
 
-🎯 Recommendation: PostgreSQL
+🎯 Recommendation: GraphQL
 
-Key Factors (all AIs agreed):
-1. Superior ACID compliance for donor data integrity
-2. Better JSON support for flexible donor attributes
-3. CiviCRM officially recommends PostgreSQL
-4. Latest 2025 benchmarks show better performance
-5. Excellent foreign key handling for donor relationships
+Key Factors (majority agreed):
+1. Better suited for complex data relationships
+2. Reduces over-fetching for mobile clients
+3. Strong typing with schema definition
+4. Latest 2025 tooling is mature and production-ready
+5. Single endpoint simplifies API versioning
 
 Trade-offs:
-- Slightly higher resource usage (acceptable for 10k donors)
-- Team familiarity if currently using MySQL (mitigated by CiviCRM docs)
+- More complex caching strategy needed (as noted by Claude-Perf)
+- Steeper learning curve for team
+- Query complexity monitoring required
 
-Dissenting Views: None
+Dissenting Views:
+- Claude-Perf suggests REST for simpler caching, but acknowledges GraphQL's benefits for mobile clients
 
-Confidence Level: VERY HIGH
-✅ Proceed with PostgreSQL implementation
+Confidence Level: HIGH
+✅ Proceed with GraphQL, implement query complexity limits and caching strategy
 
 Full report: .agent-state/communication/ensemble-results.json
 ```
@@ -190,18 +192,18 @@ Ensemble results stored in `.agent-state/communication/ensemble-results.json`:
 
 ```json
 {
-  "question": "PostgreSQL vs MySQL?",
-  "context": "CiviCRM donor management, 10k donors",
+  "question": "REST API vs GraphQL?",
+  "context": "Multi-client app, complex data relationships",
   "ai_perspectives": [...],
   "consensus_analysis": {
-    "unanimous": true,
-    "consensus_recommendation": "PostgreSQL",
-    "average_confidence": 8.2,
-    "agreement_level": "very_high"
+    "unanimous": false,
+    "consensus_recommendation": "GraphQL",
+    "average_confidence": 7.6,
+    "agreement_level": "high"
   },
   "synthesis": {
-    "recommendation": "PostgreSQL",
-    "confidence": "very_high",
+    "recommendation": "GraphQL",
+    "confidence": "high",
     "key_benefits": [...],
     "risks": [...],
     "mitigation": [...]

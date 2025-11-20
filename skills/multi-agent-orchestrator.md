@@ -71,9 +71,9 @@ This skill activates when the user request includes:
 
 Simply describe what you need naturally:
 
-- "Implement donor export feature with tests and validation"
+- "Implement user export feature with tests and validation"
 - "Build secure authentication and test it thoroughly"
-- "Research and implement caching for donor queries"
+- "Research and implement caching for API queries"
 
 The skill will automatically detect the need for orchestration and coordinate subagents.
 
@@ -81,14 +81,14 @@ The skill will automatically detect the need for orchestration and coordinate su
 
 You can also explicitly request specific agents:
 
-- "Use research-specialist to analyze donor export patterns"
-- "Use test-implementer to create tests for DonorService"
+- "Use research-specialist to analyze data export patterns"
+- "Use test-implementer to create tests for UserService"
 - "Use code-validator to review the implementation"
 
 ## Workflow Example
 
 **User Request:**
-"Implement secure donor export feature with CSV and Excel support, including comprehensive tests and validation"
+"Implement secure user data export feature with CSV and JSON support, including comprehensive tests and validation"
 
 **Automatic Orchestration:**
 
@@ -97,7 +97,7 @@ You can also explicitly request specific agents:
 
 Phase 1: Research
 ├─> Launching research-specialist subagent
-└─> Task: Analyze donor export patterns and best practices
+└─> Task: Analyze data export patterns and best practices
 
 [research-specialist completes]
 📄 Research report: .agent-state/communication/research-report.md
@@ -105,11 +105,11 @@ Phase 1: Research
 Phase 2: Implementation
 ├─> Launching test-implementer subagent
 ├─> Context: Research findings from Phase 1
-└─> Task: Implement DonorExportService with CSV/Excel support + tests
+└─> Task: Implement UserExportService with CSV/JSON support + tests
 
 [test-implementer completes]
-✅ Implementation: src/DonorExportService.php
-✅ Tests: tests/DonorExportServiceTest.php
+✅ Implementation: src/Services/UserExportService.php
+✅ Tests: tests/Services/UserExportServiceTest.php
 📄 Status: .agent-state/communication/test-implementer-status.json
 
 Phase 3: Validation
@@ -139,8 +139,8 @@ Phase 5: Re-Validation
 ✅ Orchestration Complete!
 
 Summary:
-- Feature: Donor export (CSV/Excel)
-- Implementation: src/DonorExportService.php
+- Feature: User data export (CSV/JSON)
+- Implementation: src/Services/UserExportService.php
 - Tests: 15 unit tests (all passing)
 - Validation: Approved by code-validator
 - Status: Ready for deployment
@@ -193,15 +193,15 @@ Skip external AI when:
 ### Progress Updates
 
 Provide clear updates at each phase:
-- "🔍 Researching donor export patterns..."
-- "🛠️  Implementing DonorExportService with tests..."
+- "🔍 Researching data export patterns..."
+- "🛠️  Implementing UserExportService with tests..."
 - "✅ Validating implementation..."
 - "🔧 Fixing validation issues..."
 
 ### Phase Completion
 
 Report what each agent accomplished:
-- "Research complete: Recommends Service layer pattern with CiviCRM API v4"
+- "Research complete: Recommends Service layer pattern with dependency injection"
 - "Implementation complete: 15 tests written, all passing"
 - "Validation complete: 2 issues found (medium severity)"
 

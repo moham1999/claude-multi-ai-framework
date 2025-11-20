@@ -292,12 +292,17 @@ sync_directory() {
   fi
 
   # Sync all .md files
-  while IFS= read -r -d '' source_file; do
+  local temp_file="/tmp/sync-files-$$"
+  find "$source_dir" -type f -name "*.md" > "$temp_file"
+
+  while IFS= read -r source_file; do
     local rel_path="${source_file#$source_dir/}"
     local dest_file="$dest_dir/$rel_path"
 
+    set +e  # Temporarily disable exit on error
     sync_file "$source_file" "$dest_file" "$dir_name/$rel_path"
     local result=$?
+    set -e  # Re-enable exit on error
 
     case $result in
       0)
@@ -314,7 +319,9 @@ sync_directory() {
         ((synced_count++))
         ;;
     esac
-  done < <(find "$source_dir" -type f -name "*.md" -print0)
+  done < "$temp_file"
+
+  rm -f "$temp_file"
 
   # Summary
   log SUCCESS "$dir_name sync complete:"

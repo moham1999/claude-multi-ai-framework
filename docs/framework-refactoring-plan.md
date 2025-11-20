@@ -1,7 +1,7 @@
 # Multi-Agent Framework Refactoring Plan
 
 **Date**: 2025-11-02
-**Issue**: Framework too language-specific (PHP/CiviCRM), not plug-and-play
+**Issue**: Framework too language-specific, not plug-and-play
 **Goal**: Generic, reusable framework for GitHub release
 
 ---
@@ -11,18 +11,18 @@
 ### Agents (Language-Specific Issues)
 
 1. **research-specialist.md**
-   - Description: "for PHP and CiviCRM development"
-   - Content: Hardcoded PHP/CiviCRM references
+   - Description: Was language/framework-specific
+   - Content: Had hardcoded language/framework references
    - Should be: Generic research agent
 
 2. **test-implementer.md**
-   - Description: "for PHP and CiviCRM"
-   - Content: PHPUnit-specific, PSR-12 references
+   - Description: Was language/framework-specific
+   - Content: Had testing framework and standards hardcoded
    - Should be: Generic test implementation agent
 
 3. **code-validator.md**
-   - Description: "for PHP and CiviCRM"
-   - Content: PSR-12, PHPUnit validation hardcoded
+   - Description: Was language/framework-specific
+   - Content: Had coding standards and validation tools hardcoded
    - Should be: Generic validation agent
 
 4. **context-sync.md** ✅
@@ -102,7 +102,7 @@ Core Agent (generic)
 │   ├── php-testing/
 │   │   └── SKILL.md (PHPUnit test implementation)
 │   ├── php-research/
-│   │   └── SKILL.md (PHP best practices, CiviCRM knowledge)
+│   │   └── SKILL.md (PHP best practices, framework knowledge)
 │   ├── python-validation/
 │   │   └── SKILL.md (PEP-8, pylint, security)
 │   ├── python-testing/
@@ -280,8 +280,8 @@ Use loaded skill's knowledge for:
 ## Benefits
 
 ### Before (Current):
-- ❌ PHP/CiviCRM specific agents
-- ❌ Can't use in Python/Java/JS projects
+- ❌ Language/framework-specific agents
+- ❌ Can't use in different language projects
 - ❌ Need to duplicate agents per language
 - ❌ Not shareable on GitHub (too specific)
 

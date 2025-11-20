@@ -33,6 +33,7 @@ You are a generic research agent focused on thorough technical analysis, pattern
 # Check for context file
 test -f .claude/claude.md && cat .claude/claude.md
 test -f .claude/CLAUDE.md && cat .claude/CLAUDE.md
+test -f .claude/context.md && cat .claude/context.md
 ```
 
 **Extract language from "Tech Stack" section:**
@@ -55,7 +56,7 @@ test -f Gemfile && echo "Ruby"
 ```bash
 # PHP
 grep -q "laravel/framework" composer.json && echo "Laravel"
-grep -q "civicrm/civicrm-core" composer.json && echo "CiviCRM"
+grep -q "symfony/symfony" composer.json && echo "Symfony"
 
 # Python
 grep -q "django" requirements.txt && echo "Django"

@@ -145,66 +145,118 @@ grep -r "function functionName" --include="*.{ext}"
 
 **Python (pytest):**
 ```python
-def test_should_do_something_when_condition():
+# tests/test_user_service.py
+import pytest
+from src.user_service import UserService
+
+def test_should_create_user_when_valid_data_provided():
     # Arrange
-    input_data = ...
+    service = UserService()
+    user_data = {"name": "John Doe", "email": "john@example.com"}
 
     # Act
-    result = function_to_test(input_data)
+    result = service.create_user(user_data)
 
     # Assert
-    assert result == expected_value
-    assert isinstance(result, ExpectedType)
+    assert result is not None
+    assert result["name"] == "John Doe"
+    assert isinstance(result["id"], int)
 ```
 
 **JavaScript/TypeScript (Jest):**
 ```javascript
-describe('ClassName', () => {
-    it('should do something when condition', () => {
+// tests/userService.test.js
+import { UserService } from '../src/userService';
+
+describe('UserService', () => {
+    let service;
+
+    beforeEach(() => {
+        service = new UserService();
+    });
+
+    it('should create user when valid data provided', () => {
         // Arrange
-        const input = ...;
+        const userData = { name: 'John Doe', email: 'john@example.com' };
 
         // Act
-        const result = functionToTest(input);
+        const result = service.createUser(userData);
 
         // Assert
-        expect(result).toBe(expectedValue);
-        expect(result).toHaveProperty('key');
+        expect(result).not.toBeNull();
+        expect(result.name).toBe('John Doe');
+        expect(result).toHaveProperty('id');
     });
 });
 ```
 
 **PHP (PHPUnit):**
 ```php
-class ServiceTest extends TestCase
+<?php
+// tests/UserServiceTest.php
+namespace Tests;
+
+use App\UserService;
+use PHPUnit\Framework\TestCase;
+
+class UserServiceTest extends TestCase
 {
+    private UserService $service;
+
+    protected function setUp(): void
+    {
+        $this->service = new UserService();
+    }
+
     /** @test */
-    public function shouldDoSomethingWhenCondition(): void
+    public function shouldCreateUserWhenValidDataProvided(): void
     {
         // Arrange
-        $input = ...;
+        $userData = ['name' => 'John Doe', 'email' => 'john@example.com'];
 
         // Act
-        $result = $this->service->method($input);
+        $result = $this->service->createUser($userData);
 
         // Assert
-        $this->assertEquals($expected, $result);
+        $this->assertNotNull($result);
+        $this->assertEquals('John Doe', $result['name']);
+        $this->assertArrayHasKey('id', $result);
     }
 }
 ```
 
-**Java (JUnit):**
+**Java (JUnit 5):**
 ```java
-@Test
-public void shouldDoSomethingWhenCondition() {
-    // Arrange
-    InputType input = ...;
+// src/test/java/com/example/UserServiceTest.java
+package com.example;
 
-    // Act
-    ResultType result = serviceUnderTest.method(input);
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-    // Assert
-    assertEquals(expected, result);
+class UserServiceTest {
+    private UserService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new UserService();
+    }
+
+    @Test
+    void shouldCreateUserWhenValidDataProvided() {
+        // Arrange
+        Map<String, String> userData = new HashMap<>();
+        userData.put("name", "John Doe");
+        userData.put("email", "john@example.com");
+
+        // Act
+        User result = service.createUser(userData);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals("John Doe", result.getName());
+        assertTrue(result.getId() > 0);
+    }
 }
 ```
 
@@ -218,44 +270,205 @@ public void shouldDoSomethingWhenCondition() {
 
 **Strategies vary by language (provided by adapter):**
 
-**Python (pytest):**
+**Python (pytest with unittest.mock):**
 ```python
-from unittest.mock import Mock, patch
+# tests/test_payment_service.py
+from unittest.mock import Mock, patch, MagicMock
+import pytest
+from src.payment_service import PaymentService
 
-def test_with_mocked_api():
-    with patch('module.api_client') as mock_api:
-        mock_api.get.return_value = {'data': 'value'}
-        result = function_that_calls_api()
-        assert result == expected
+def test_should_process_payment_when_api_responds_success():
+    # Arrange
+    with patch('src.payment_service.PaymentGatewayAPI') as mock_api:
+        mock_api.return_value.charge.return_value = {
+            'status': 'success',
+            'transaction_id': 'txn_12345'
+        }
+        service = PaymentService()
+
+        # Act
+        result = service.process_payment(100.00, 'USD')
+
+        # Assert
+        assert result['status'] == 'success'
+        mock_api.return_value.charge.assert_called_once_with(100.00, 'USD')
+
+# Mock database operations
+@pytest.fixture
+def mock_db():
+    with patch('src.payment_service.database') as mock:
+        yield mock
+
+def test_should_save_transaction_to_database(mock_db):
+    service = PaymentService()
+    service.save_transaction({'id': 123})
+    mock_db.save.assert_called_once()
 ```
 
-**JavaScript (Jest):**
+**JavaScript/TypeScript (Jest):**
 ```javascript
-jest.mock('./apiClient');
-test('with mocked API', () => {
-    apiClient.get.mockResolvedValue({ data: 'value' });
-    const result = functionThatCallsApi();
-    expect(result).toBe(expected);
+// tests/paymentService.test.js
+import { PaymentService } from '../src/paymentService';
+import { PaymentGatewayAPI } from '../src/paymentGatewayAPI';
+
+// Mock external API module
+jest.mock('../src/paymentGatewayAPI');
+
+describe('PaymentService', () => {
+    let service;
+    let mockApiInstance;
+
+    beforeEach(() => {
+        mockApiInstance = {
+            charge: jest.fn(),
+            refund: jest.fn()
+        };
+        PaymentGatewayAPI.mockImplementation(() => mockApiInstance);
+        service = new PaymentService();
+    });
+
+    it('should process payment when API responds success', async () => {
+        // Arrange
+        mockApiInstance.charge.mockResolvedValue({
+            status: 'success',
+            transactionId: 'txn_12345'
+        });
+
+        // Act
+        const result = await service.processPayment(100.00, 'USD');
+
+        // Assert
+        expect(result.status).toBe('success');
+        expect(mockApiInstance.charge).toHaveBeenCalledWith(100.00, 'USD');
+        expect(mockApiInstance.charge).toHaveBeenCalledTimes(1);
+    });
+
+    it('should handle API errors gracefully', async () => {
+        // Arrange
+        mockApiInstance.charge.mockRejectedValue(new Error('Network error'));
+
+        // Act & Assert
+        await expect(service.processPayment(100.00, 'USD'))
+            .rejects.toThrow('Network error');
+    });
 });
 ```
 
-**PHP (PHPUnit):**
+**PHP (PHPUnit with Mock Objects):**
 ```php
-$mockApi = $this->createMock(ApiClient::class);
-$mockApi->method('get')->willReturn(['data' => 'value']);
-$service = new Service($mockApi);
+<?php
+// tests/PaymentServiceTest.php
+namespace Tests;
+
+use App\PaymentService;
+use App\PaymentGatewayAPI;
+use PHPUnit\Framework\TestCase;
+
+class PaymentServiceTest extends TestCase
+{
+    private PaymentService $service;
+    private $mockApi;
+
+    protected function setUp(): void
+    {
+        // Create mock of external API
+        $this->mockApi = $this->createMock(PaymentGatewayAPI::class);
+        $this->service = new PaymentService($this->mockApi);
+    }
+
+    /** @test */
+    public function shouldProcessPaymentWhenApiRespondsSuccess(): void
+    {
+        // Arrange
+        $this->mockApi
+            ->expects($this->once())
+            ->method('charge')
+            ->with(100.00, 'USD')
+            ->willReturn([
+                'status' => 'success',
+                'transaction_id' => 'txn_12345'
+            ]);
+
+        // Act
+        $result = $this->service->processPayment(100.00, 'USD');
+
+        // Assert
+        $this->assertEquals('success', $result['status']);
+        $this->assertArrayHasKey('transaction_id', $result);
+    }
+
+    /** @test */
+    public function shouldHandleApiErrorsGracefully(): void
+    {
+        // Arrange
+        $this->mockApi
+            ->method('charge')
+            ->willThrowException(new \RuntimeException('Network error'));
+
+        // Act & Assert
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Network error');
+        $this->service->processPayment(100.00, 'USD');
+    }
+}
 ```
 
-**Java (JUnit + Mockito):**
+**Java (JUnit 5 + Mockito):**
 ```java
-@Mock
-private ApiClient mockApi;
+// src/test/java/com/example/PaymentServiceTest.java
+package com.example;
 
-@Test
-public void testWithMockedApi() {
-    when(mockApi.get()).thenReturn(new Response("value"));
-    Result result = service.doSomething();
-    assertEquals(expected, result);
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class PaymentServiceTest {
+
+    @Mock
+    private PaymentGatewayAPI mockApi;
+
+    private PaymentService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new PaymentService(mockApi);
+    }
+
+    @Test
+    void shouldProcessPaymentWhenApiRespondsSuccess() {
+        // Arrange
+        PaymentResponse expectedResponse = new PaymentResponse("success", "txn_12345");
+        when(mockApi.charge(100.00, "USD")).thenReturn(expectedResponse);
+
+        // Act
+        PaymentResult result = service.processPayment(100.00, "USD");
+
+        // Assert
+        assertEquals("success", result.getStatus());
+        assertEquals("txn_12345", result.getTransactionId());
+        verify(mockApi, times(1)).charge(100.00, "USD");
+    }
+
+    @Test
+    void shouldHandleApiErrorsGracefully() {
+        // Arrange
+        when(mockApi.charge(anyDouble(), anyString()))
+            .thenThrow(new RuntimeException("Network error"));
+
+        // Act & Assert
+        RuntimeException exception = assertThrows(
+            RuntimeException.class,
+            () -> service.processPayment(100.00, "USD")
+        );
+        assertEquals("Network error", exception.getMessage());
+        verify(mockApi).charge(100.00, "USD");
+    }
 }
 ```
 
@@ -389,15 +602,15 @@ When code-validator finds issues:
 
 ### Example 3: PHP Project
 
-**Input:** "Test DonorService CRUD operations"
+**Input:** "Test UserService CRUD operations"
 
 **Actions:**
 1. Read composer.json → Detected: PHPUnit
 2. Use Skill tool → Load "php-testing" adapter
 3. Adapter provides: PHPUnit patterns, assertions, mocks
-4. Read src/DonorService.php
-5. Write tests/DonorServiceTest.php
-6. Run: `vendor/bin/phpunit tests/DonorServiceTest.php`
+4. Read src/UserService.php
+5. Write tests/UserServiceTest.php
+6. Run: `vendor/bin/phpunit tests/UserServiceTest.php`
 7. Write status JSON
 
 ### Example 4: Java Project

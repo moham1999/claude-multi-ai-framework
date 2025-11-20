@@ -88,12 +88,12 @@ security:
 ```php
 // VULNERABLE patterns to detect:
 mysqli_query($conn, "SELECT * FROM users WHERE id = " . $_GET['id']);
-$db->query("SELECT * FROM donors WHERE name = '$name'");
+$db->query("SELECT * FROM table WHERE name = '$name'");
 $wpdb->query("DELETE FROM table WHERE id = {$_POST['id']}");
 
 // SAFE patterns to verify:
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
-civicrm_api4('Contact', 'get', ['where' => [['id', '=', $id]]]);
+$stmt->execute([$id]);
 ```
 
 #### XSS (Cross-Site Scripting)
@@ -106,7 +106,7 @@ print "<div>$_POST['content']</div>";
 // SAFE:
 echo htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8');
 echo esc_html($user_input);  // WordPress
-echo CRM_Utils_String::htmlEscape($input);  // CiviCRM
+echo e($input);  // Laravel
 ```
 
 #### Command Injection
@@ -222,19 +222,19 @@ standards:
 namespace App\Services;  // ✓ Correct
 
 // Check use statements (alphabetically ordered within groups)
-use App\Models\Donor;
-use App\Models\Contact;
+use App\Models\User;
+use App\Models\Product;
 use Exception;
 use InvalidArgumentException;
 
 // Check class declaration
-class DonorService  // Opening brace on next line
+class UserService  // Opening brace on next line
 {
     // Check property visibility and type hints
-    private DonorRepository $repository;  // ✓ Correct
+    private UserRepository $repository;  // ✓ Correct
 
     // Check method declaration
-    public function getDonor(int $id): ?Donor  // ✓ Type hints
+    public function getUser(int $id): ?User  // ✓ Type hints
     {
         // Check indentation (4 spaces)
         if ($id <= 0) {  // Control structure brace on same line
@@ -389,7 +389,7 @@ Look for Tech Stack in `.claude/CLAUDE.md`:
 ```markdown
 ## Tech Stack
 - **Language**: PHP 8.x
-- **Framework**: Laravel|Symfony|CiviCRM
+- **Framework**: Laravel|Symfony|WordPress
 ```
 
 ### 3. Project File Detection
@@ -637,17 +637,17 @@ composer require --dev enlightn/security-checker
 
 ```bash
 # Full validation of a PHP file
-phpcs --standard=PSR12 --report=json src/Services/DonorService.php
+phpcs --standard=PSR12 --report=json src/Services/UserService.php
 
 # Syntax check fallback
-php -l src/Services/DonorService.php
+php -l src/Services/UserService.php
 
 # Security pattern scan
 grep -rn "mysqli_query\|eval\|exec\|system" src/
 
 # Static analysis (if available)
-psalm src/Services/DonorService.php
-phpstan analyse src/Services/DonorService.php
+psalm src/Services/UserService.php
+phpstan analyse src/Services/UserService.php
 ```
 
 ## Output Format
@@ -660,7 +660,7 @@ phpstan analyse src/Services/DonorService.php
   "version": "1.0",
   "language": "php",
   "timestamp": "2025-11-02T17:00:00Z",
-  "files_validated": ["src/Services/DonorService.php"],
+  "files_validated": ["src/Services/UserService.php"],
   "status": "passed_with_warnings",
 
   "syntax": {
@@ -673,7 +673,7 @@ phpstan analyse src/Services/DonorService.php
     "standard": "PSR12",
     "violations": [
       {
-        "file": "src/Services/DonorService.php",
+        "file": "src/Services/UserService.php",
         "line": 25,
         "column": 5,
         "severity": "warning",
@@ -712,7 +712,7 @@ phpstan analyse src/Services/DonorService.php
       {
         "severity": "low",
         "message": "Method 'processData' missing PHPDoc block",
-        "file": "src/Services/DonorService.php",
+        "file": "src/Services/UserService.php",
         "line": 45
       }
     ]
@@ -733,12 +733,12 @@ phpstan analyse src/Services/DonorService.php
 
 ```bash
 # code-validator invokes php-validation adapter
-php-validation validate src/Services/DonorService.php
+php-validation validate src/Services/UserService.php
 
 # Adapter executes:
-1. php -l src/Services/DonorService.php
-2. phpcs --standard=PSR12 src/Services/DonorService.php
-3. grep -E "mysqli_query|eval|exec" src/Services/DonorService.php
+1. php -l src/Services/UserService.php
+2. phpcs --standard=PSR12 src/Services/UserService.php
+3. grep -E "mysqli_query|eval|exec" src/Services/UserService.php
 4. Check for type hints, documentation, etc.
 ```
 
@@ -774,32 +774,35 @@ if [ -n "$FILES" ]; then
 fi
 ```
 
-## CiviCRM-Specific Validation
+## Framework-Specific Validation
 
-Since this project uses CiviCRM, additional checks:
+This adapter can be extended for framework-specific validation:
 
-### CiviCRM API Usage
+### Laravel-Specific Checks
 ```php
-// CHECK: Prefer API v4 over v3
-civicrm_api4('Contact', 'get', [...]);  // ✓ Good
-civicrm_api3('Contact', 'get', [...]);  // ⚠ Legacy
+// CHECK: Use Laravel helpers and facades appropriately
+use Illuminate\Support\Facades\DB;
+DB::table('users')->where('id', $id)->get();  // ✓ Good
 
-// CHECK: Proper permission checks
-CRM_Core_Permission::check('access CiviCRM');  // ✓ Good
+// CHECK: Use Laravel validation
+$request->validate(['email' => 'required|email']);  // ✓ Good
 ```
 
-### CiviCRM Escaping
+### Symfony-Specific Checks
 ```php
-// CHECK: Use CiviCRM escape functions
-CRM_Utils_String::htmlEscape($input);  // ✓ Good
-CRM_Utils_Type::validate($value, 'Integer');  // ✓ Good
+// CHECK: Use Symfony security
+$this->denyAccessUnlessGranted('ROLE_ADMIN');  // ✓ Good
+
+// CHECK: Use Doctrine properly
+$entityManager->persist($entity);
+$entityManager->flush();  // ✓ Good
 ```
 
-### CiviCRM Logging
+### WordPress-Specific Checks
 ```php
-// CHECK: Use CiviCRM logging
-CRM_Core_Error::debug_log_message($message);  // ✓ Good
-Civi::log()->info($message);  // ✓ Good (PSR-3)
+// CHECK: Use WordPress sanitization functions
+$clean = sanitize_text_field($_POST['input']);  // ✓ Good
+$clean_html = wp_kses_post($_POST['content']);  // ✓ Good
 ```
 
 ## Error Handling

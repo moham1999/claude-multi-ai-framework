@@ -27,7 +27,7 @@ Loop completes when code-validator approves:
 - ✅ All tests pass
 - ✅ Edge cases covered (null, empty, invalid inputs)
 - ✅ External dependencies mocked
-- ✅ Follows CiviCRM/PHPUnit standards
+- ✅ Follows language-appropriate testing framework standards
 - ✅ Good assertions with clear messages
 
 ---

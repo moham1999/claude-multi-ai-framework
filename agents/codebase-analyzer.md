@@ -140,12 +140,11 @@ grep -q "laravel/framework" composer.json 2>/dev/null && echo "Laravel"
 # Symfony
 grep -q "symfony/symfony" composer.json 2>/dev/null && echo "Symfony"
 
-# CiviCRM
-grep -q "civicrm" composer.json 2>/dev/null && echo "CiviCRM"
-grep -q "civicrm" .claude/*.md 2>/dev/null && echo "CiviCRM (from context)"
-
 # WordPress
 test -f wp-config.php && echo "WordPress"
+
+# CodeIgniter
+test -f system/core/CodeIgniter.php && echo "CodeIgniter"
 ```
 
 **Python Frameworks:**
@@ -237,7 +236,7 @@ git rev-list --count HEAD 2>/dev/null || echo "Not a git repo"
 **Important Adapters (Recommended):**
 - If 10-50 files: `{primary_language}-testing` - Helpful but not critical
 - If multiple languages: Additional language adapters
-- If specific framework: `{framework}-integration` (e.g., civicrm-integration)
+- If specific framework: `{framework}-integration` (e.g., laravel-integration, django-integration)
 
 **Optional Adapters (Nice to Have):**
 - If <10 files: `{primary_language}-testing` - Can handle manually
@@ -447,9 +446,9 @@ Create: `.agent-state/communication/codebase-analysis.md`
    - **Trigger**: When test patterns become complex
    - **Defer until**: Scaling justified
 
-4. **Create civicrm-integration adapter**
-   - **Trigger**: Heavy {framework} customization
-   - **Trigger**: Extension development workflow
+4. **Create framework-integration adapter**
+   - **Trigger**: Heavy framework customization
+   - **Trigger**: Extension/plugin development workflow
    - **Defer until**: Enhanced integration needed
 
 ### Long-term Considerations

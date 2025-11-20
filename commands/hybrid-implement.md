@@ -37,14 +37,14 @@ Then read the research report from `.agent-state/communication/research-report.m
 Based on research findings, use the `test-implementer` subagent to:
 - Implement the feature following recommended approach
 - Create comprehensive unit tests (edge cases, mocks, validation)
-- Follow CiviCRM standards and PSR-12
+- Follow applicable coding standards for the project language
 - Document implementation in status JSON
 
 **Phase 3: Validation**
 
 Use the `code-validator` subagent to:
 - Review code for security vulnerabilities
-- Check standards compliance (PSR-12, CiviCRM)
+- Check standards compliance for the project language
 - Verify test coverage and quality
 - Run tests and validate results
 

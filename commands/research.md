@@ -13,7 +13,7 @@ Conduct comprehensive research on: **$ARGUMENTS**
 ### 1. Determine Research Type
 First, identify if this is:
 - **Technical/Development**: Code libraries, frameworks, APIs, programming concepts
-- **Business/Domain**: CiviCRM features, donor management, nonprofit operations
+- **Business/Domain**: Application features, domain-specific workflows, industry operations
 - **General Knowledge**: Concepts, methodologies, best practices
 
 ### 2. Research Approach
@@ -92,13 +92,13 @@ Structure your findings as follows:
 - Flag any outdated information
 
 ### 5. Context Awareness
-Consider our tech stack:
-- CiviCRM
-- PHP 8.x
-- MySQL
-- Donor management workflows
+Consider the project tech stack and domain:
+- Programming language and runtime version
+- Database and storage systems
+- Frameworks and libraries in use
+- Application domain and workflows
 
-Tailor recommendations to fit our environment.
+Tailor recommendations to fit the project environment.
 
 ---
 
