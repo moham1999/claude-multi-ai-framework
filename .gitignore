@@ -43,3 +43,5 @@ target/
 # Logs
 *.log
 logs/
+# Project-specific Claude context (not for version control)
+.claude/
